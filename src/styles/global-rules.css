@@ -1,0 +1,4 @@
+/* one scroll behaviour: the gutter is always reserved, so opening something never makes the layout jump */
+.scroll,.win-body,.bp-list{scrollbar-gutter:stable}
+/* one icon weight: every outline icon draws the same 1.5px line whatever its viewBox or size */
+svg[stroke="currentColor"]:not([viewBox="0 0 48 48"]),svg[stroke="currentColor"]:not([viewBox="0 0 48 48"]) *,svg:not([viewBox="0 0 48 48"]) [stroke="currentColor"]{stroke-width:1.5px;vector-effect:non-scaling-stroke}

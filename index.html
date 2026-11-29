@@ -829,6 +829,42 @@ body.rig-focus #avatarSec, body.rig-focus #layersSec, body.rig-focus #garmentSec
 .ex-warn{margin:0;color:#ffb3cc}
 .export-win .ex-btns{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px 16px;border-top:1px solid var(--line)}
 @media (max-width:560px){.ex-grid{grid-template-columns:1fr}.ex-togs{grid-template-columns:1fr}}
+/* Send to: Export split button, quick menu, Send settings window */
+.export-split{display:flex;align-items:stretch}
+.export-split .export-btn{border-top-right-radius:0;border-bottom-right-radius:0}
+.export-arrow{width:26px;height:30px;display:grid;place-items:center;padding:0;border:1px solid var(--line-2);border-left:0;border-radius:0 8px 8px 0;background:transparent;color:var(--ink-2);cursor:pointer}
+.export-arrow svg{width:13px;height:13px}
+.export-arrow:hover,.export-split.open .export-arrow{background:var(--panel-3);color:#fff}
+.export-split.open .export-btn,.export-split.open .export-arrow{border-color:rgba(143,124,248,.55)}
+.export-split:hover .export-btn,.export-split:hover .export-arrow{border-color:rgba(143,124,248,.55)}
+.export-split .export-btn+.export-arrow{box-shadow:inset 1px 0 0 var(--line-2)}
+html.desktop-win .export-arrow{height:28px;border-color:transparent;background:rgba(255,255,255,.05)}
+html.desktop-win .export-arrow:hover,html.desktop-win .export-split.open .export-arrow{background:rgba(255,255,255,.09)}
+html.desktop-win .export-split .export-btn+.export-arrow{box-shadow:inset 1px 0 0 rgba(255,255,255,.08)}
+.snd-menu{min-width:240px}
+.snd-ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font:700 var(--fs-xs)/1 var(--f);flex:none}
+.snd-blender{background:rgba(245,146,62,.18);color:#f7a865}
+.snd-maya{background:rgba(92,201,213,.16);color:#7fd8e2}
+.snd-unreal{background:rgba(255,255,255,.1);color:var(--ink)}
+.snd-unity{background:rgba(195,199,208,.14);color:#d5d8df}
+.snd-godot{background:rgba(110,160,240,.18);color:#a9c5f7}
+.snd-last{margin-left:6px;height:18px;padding:0 7px;border-radius:9px;background:var(--accent-soft);color:#c9bfff;font:500 var(--fs-xs)/18px var(--f)}
+.snd-menu .mb-item .kb{margin-left:auto}
+.snd-win{width:min(500px,100%)}
+.snd-win .win-tabs{flex-wrap:wrap}
+.snd-path{display:flex;gap:6px;min-width:0}
+.snd-inp{flex:1;min-width:0;height:28px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2);color:var(--ink);padding:0 8px;font:500 var(--fs-md)/1 var(--f-mono)}
+.snd-inp:focus{outline:0;border-color:rgba(143,124,248,.6)}
+.snd-inp::placeholder{color:var(--faint)}
+.snd-num{flex:none;width:90px;justify-self:start}
+.snd-path .btn.small{height:28px;padding:0 10px;font-size:var(--fs-md);border-radius:8px}
+.snd-sec{margin:18px 0 10px;padding-top:16px;border-top:1px solid var(--line);font:600 var(--fs-xs)/1 var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.snd-win .ex-togs.snd-togs2{margin:14px 0 0;padding-top:0;border-top:0}
+.snd-note{margin-top:12px}
+.snd-note code{font:500 var(--fs-sm)/1.4 var(--f-mono);color:var(--ink-2);background:var(--bg-2);padding:1px 5px;border-radius:5px;user-select:all}
+.snd-warn{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:var(--accent-soft);color:var(--ink-2)}
+.snd-win .ex-btns{align-items:center}
+.snd-reset{margin-right:auto}
 /* shortcut groups */
 .kb-grp+.kb-grp{border-top:1px solid var(--line)}
 .kb-head{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;background:none;border:0;color:#fff;font:600 var(--fs-base)/1.2 var(--f);cursor:pointer;text-align:left}
@@ -921,7 +957,9 @@ svg[stroke="currentColor"]:not([viewBox="0 0 48 48"]),svg[stroke="currentColor"]
       <input type="file" id="garmentIn" accept=".glb,.gltf,.fbx,.obj" hidden>
       <input type="file" id="reloadIn" accept=".glb,.gltf,.fbx,.obj" hidden>
       <input type="file" id="mapIn" accept="image/png,image/jpeg,image/webp" hidden>
-      <button class="btn small export-btn" id="exportBtn" type="button" title="Export"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V3M6.5 6.5 10 3l3.5 3.5M3.5 13.5V17h13v-3.5"/></svg>Export</button>
+      <div class="export-split" id="exportSplit">
+        <button class="btn small export-btn" id="exportBtn" type="button" title="Export"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V3M6.5 6.5 10 3l3.5 3.5M3.5 13.5V17h13v-3.5"/></svg>Export</button><button class="export-arrow" id="exportArrow" type="button" aria-label="Send to another tool" title="Send to another tool" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 8 4.5 4.5L14.5 8"/></svg></button>
+      </div>
     </div>
   </header>
   <main class="work" id="work">
@@ -992,6 +1030,7 @@ svg[stroke="currentColor"]:not([viewBox="0 0 48 48"]),svg[stroke="currentColor"]
         <div class="vt" id="vtFit" hidden><button class="vt-btn" type="button" aria-label="Fit check"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 3.5 5.2l1.4 2.7 1.6-.9V17h7V7l1.6.9 1.4-2.7L13 3c-.5 1.2-1.7 2-3 2s-2.5-.8-3-2z"/><path d="M8.6 12.2l1.2 1.2 2.4-2.6"/></svg></button>
           <div class="vt-fly"><div class="fly-group"><span class="fly-label">Fit check</span>
             <button class="chip" type="button" data-fcmode="clip" title="Distance from the skin in the current pose">Clipping</button><button class="chip" type="button" data-fcmode="stretch" title="How much fitting and sculpting stretched or squashed the fabric">Stretch</button><button class="chip" type="button" data-fcmode="weights" title="How reliable the skin weights are">Weights</button></div></div></div>
+        <div class="vt" id="vtSim" hidden><button class="vt-btn" type="button" id="vtSimBtn" aria-pressed="false" aria-label="Run cloth simulation in the viewport" title="Run the cloth simulation in the viewport, with the current pose or clip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5c2.2 0 2.2 1.6 4.4 1.6S10.6 4.5 12.8 4.5 15 6.1 16 6.1"/><path d="M4.5 6v6.2c0 1.8 1.2 3.3 3 3.8"/><path d="M15.5 7.4v4.8"/><path d="M10.5 10.5v6l4.5-3z" fill="currentColor" stroke="none"/></svg></button></div>
         <div class="fc-bar" id="fcBar" hidden></div>
       </div>
       <div class="drop" id="drop" hidden><div id="dropText">Drop to dress</div></div>
@@ -1045,7 +1084,7 @@ svg[stroke="currentColor"]:not([viewBox="0 0 48 48"]),svg[stroke="currentColor"]
               <p class="meta" id="fitMeta" style="margin:8px 0 12px"></p>
               <button class="btn block acc-btn" id="fitAccBtn" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7V5.5a4 4 0 0 1 8 0V7M4 7h12l-1 10H5z"/></svg><span id="fitAccTxt">Import as accessory</span><span class="tip" id="tipAcc" tabindex="0" role="button">?</span></button>
               <ol class="steps">
-                <li><h3><span>Place it on the body</span></h3><div class="sliders" id="fitPlace"></div>
+                <li><h3><span>Place it on the body</span></h3><div id="autoPlaceRow" style="display:flex;align-items:center;gap:8px" hidden><button class="btn small" id="autoPlace" type="button">Auto place</button><span class="exp-tag">Experimental</span><span class="tip" id="tipAutoPlace" tabindex="0" role="button">?</span></div><div class="sliders" id="fitPlace"></div>
                   <div class="see-row"><label class="toggle"><input type="checkbox" id="seeThrough" checked> See-through garment<span class="tip" id="tipSee" tabindex="0" role="button">?</span></label>
                     <input type="color" id="seeCol" value="#9fd8ff" title="See-through colour" aria-label="See-through colour"></div><div id="fitSnapBox"></div></li>
                 <li><h3><span>Pose the body to match</span></h3>
@@ -1434,6 +1473,7 @@ function buildHash(pos, n, h) {
   const fill = start.slice(0, -1);
   for (let i = 0; i < n; i++) items[fill[cellOf(i)]++] = i;
   return {
+    pos, n, h,   // read by the Rust core (core/rust-core.js) to build the same grid
     nearest(x, y, z, filter) {
       const ci = Math.floor((x - x0) / h), cj = Math.floor((y - y0) / h), ck = Math.floor((z - z0) / h);
       let best = -1, bd = Infinity;
@@ -1646,7 +1686,7 @@ function matte(m) {
 
 /* ---------- app version + user settings (per browser, localStorage) ---------- */
 const APP_VERSION = '0.1.9';
-const SETTINGS_DEFAULT = { autosave: { on: true, every: 0 }, render: { aa: true, cap: 0 }, exp: { autoRig: false, liquidCage: false, clothSim: false, retarget: false }, keys: {} };
+const SETTINGS_DEFAULT = { autosave: { on: true, every: 0 }, render: { aa: true, cap: 0 }, exp: { autoRig: false, liquidCage: false, clothSim: false, retarget: false, rustCore: false, autoPlace: false, wrinkles: false }, keys: {} };
 const SETTINGS = (() => {
   let s = null; try { s = JSON.parse(localStorage.getItem('fitt3d.settings') || 'null'); } catch (e) { /* private mode */ }
   const d = JSON.parse(JSON.stringify(SETTINGS_DEFAULT));
@@ -1802,6 +1842,146 @@ function slotClip(slot) {
   return (S._slotClips[slot] = new T.AnimationClip(d.name || slot, d.duration, tracks));
 }
 
+/* ================= Rust core (experimental, Settings > Experimental > Use Rust core) =================
+   The fitting maths is being ported to Rust (core/), compiled to assets/core/fitt3d_core.wasm.
+   Each ported function has a JS twin that stays the default: with the setting off, or before the
+   module has loaded, or if it fails to load, the JS version runs. Ported so far:
+     bodySurface (fitting/fit-check.js): closest skin point + nearest body vertex, used by Fit check,
+       with batched Clipping and Weights passes (one call for all points)
+     bindToProxy, evalBinding (cage/binding.js): bind a garment to its cage, move it with the cage */
+const RC = { ex: null, mem: null, out: null, loading: null, failed: false };
+function rustCoreOn() { return !!(SETTINGS.exp.rustCore && RC.ex); }
+function rustCoreLoad() {
+  if (RC.ex || RC.loading || RC.failed) return RC.loading;
+  RC.loading = (async () => {
+    try {
+      const { instance } = await WebAssembly.instantiate(await fetchAsset('core/fitt3d_core.wasm'), {});
+      RC.ex = instance.exports; RC.mem = RC.ex.memory;
+      console.info(`FITT3D Rust core v${RC.ex.rc_version()} loaded`);
+      if (typeof fitCheckSync === 'function') fitCheckSync(true);
+    } catch (err) { RC.failed = true; console.warn('Rust core unavailable, using JS', err); }
+    RC.loading = null;
+  })();
+  return RC.loading;
+}
+// copy a typed array into module memory; returns the pointer (free with rcFree)
+function rcPut(arr) {
+  const p = RC.ex.rc_alloc(arr.byteLength);
+  new arr.constructor(RC.mem.buffer, p, arr.length).set(arr);
+  return p;
+}
+// copy any array-like into module memory as type Ctor (values converted like a typed-array set)
+function rcPutAs(Ctor, arr) {
+  const p = RC.ex.rc_alloc(arr.length * Ctor.BYTES_PER_ELEMENT);
+  new Ctor(RC.mem.buffer, p, arr.length).set(arr);
+  return p;
+}
+// scratch allocations for one call: put(...) many times, then done() frees them all
+function rcScope() {
+  const list = [];
+  return {
+    put(Ctor, arr) { if (!arr) return 0; const p = rcPutAs(Ctor, arr); list.push([p, arr.length * Ctor.BYTES_PER_ELEMENT]); return p; },
+    alloc(Ctor, n) { const b = n * Ctor.BYTES_PER_ELEMENT, p = RC.ex.rc_alloc(b); list.push([p, b]); return p; },
+    view(Ctor, p, n) { return new Ctor(RC.mem.buffer, p, n); },
+    done() { for (const [p, b] of list) RC.ex.rc_free(p, b); list.length = 0; },
+  };
+}
+const rcFree = (p, bytes) => RC.ex.rc_free(p, bytes);
+// results of the last query; the view is rebuilt whenever memory has grown
+function rcOut() {
+  if (!RC.out || RC.out.buffer !== RC.mem.buffer) RC.out = new Float64Array(RC.mem.buffer, RC.ex.rc_out_ptr(), 9);
+  return RC.out;
+}
+// surfaces are used right away (one Fit check pass), so only the last few are kept in module memory
+const rcLive = [];
+
+// Rust twin of bodySurface(PB, NB): same { query, PB, fine } interface and same results
+function rcBodySurface(PB, NB) {
+  const B = S.B, ex = RC.ex, n = B.n;
+  const pos = PB instanceof Float32Array ? PB : new Float32Array(PB), nrm = NB instanceof Float32Array ? NB : new Float32Array(NB);
+  const tri = B.tri instanceof Uint32Array ? B.tri : new Uint32Array(B.tri);
+  const pp = rcPut(pos.subarray(0, n * 3)), pn = rcPut(nrm.subarray(0, n * 3)), pt = rcPut(tri);
+  const h = ex.bs_new(pp, pn, n, pt, tri.length);
+  rcFree(pp, n * 12); rcFree(pn, n * 12); rcFree(pt, tri.byteLength);
+  const res = { t: -1, x: 0, y: 0, z: 0, nx: 0, ny: 1, nz: 0, d: 0, dist: 0 };
+  const surf = {
+    PB,
+    fine: { nearest: (x, y, z) => ex.bs_nearest_fine(h, x, y, z) },
+    query(x, y, z) {
+      if (!ex.bs_query(h, x, y, z)) return null;
+      const o = rcOut();
+      res.t = o[0]; res.x = o[1]; res.y = o[2]; res.z = o[3]; res.nx = o[4]; res.ny = o[5]; res.nz = o[6]; res.d = o[7]; res.dist = o[8];
+      return res;
+    },
+    // batched Fit check Clipping: signed distance per point (0.06 when no body vertex is within 6 cm)
+    clipBatch(W, m) {
+      const sc = rcScope(), pp = sc.put(Float64Array, W.length === m * 3 ? W : W.subarray(0, m * 3)), po = sc.alloc(Float64Array, m);
+      ex.bs_clip_batch(h, pp, m, po); const D = sc.view(Float64Array, po, m).slice(); sc.done(); return D;
+    },
+    // batched queries: [found, d, nx, ny, nz] per point
+    queryBatch(P, m) {
+      const sc = rcScope(), pp = sc.put(Float64Array, P.length === m * 3 ? P : P.subarray(0, m * 3)), po = sc.alloc(Float64Array, m * 5);
+      ex.bs_query_batch(h, pp, m, po); const Q = sc.view(Float64Array, po, m * 5).slice(); sc.done(); return Q;
+    },
+    rust: true,
+  };
+  rcLive.push(h); while (rcLive.length > 4) ex.bs_free(rcLive.shift());
+  return surf;
+}
+
+/* ---------- cage binding ---------- */
+const isF32 = a => a instanceof Float32Array;
+
+// Rust twin of bindToProxy(Wp, m, seeds, P, N, topo, hash). null = not handled here, run the JS.
+function rcBindToProxy(Wp, m, seeds, P, N, topo, hash) {
+  if (!hash || hash.pos !== P || !isF32(P) || !isF32(N) || !isF32(Wp) || !hash.h) return null;
+  const ex = RC.ex, sc = rcScope(), pm = topo.m;
+  try {
+    const out = { m, tri: new Int32Array(m), bary: new Float32Array(m * 3), off: new Float32Array(m * 3) };
+    const pt = sc.alloc(Int32Array, m), pb = sc.alloc(Float32Array, m * 3), po = sc.alloc(Float32Array, m * 3);
+    const ok = ex.bp_bind(
+      sc.put(Float32Array, Wp.subarray(0, m * 3)), m, seeds ? sc.put(Int32Array, seeds) : 0,
+      sc.put(Float32Array, P.subarray(0, pm * 3)), sc.put(Float32Array, N.subarray(0, pm * 3)), N.tan ? sc.put(Float32Array, N.tan.subarray(0, pm * 3)) : 0, pm,
+      sc.put(Uint32Array, topo.tris), topo.tris.length, sc.put(Int32Array, topo.start), sc.put(Int32Array, topo.nbr), topo.nbr.length,
+      sc.put(Int32Array, topo.vtStart), sc.put(Int32Array, topo.vt), topo.vt.length,
+      hash.n, hash.h, pt, pb, po);
+    if (!ok) return null;
+    out.tri.set(sc.view(Int32Array, pt, m)); out.bary.set(sc.view(Float32Array, pb, m * 3)); out.off.set(sc.view(Float32Array, po, m * 3));
+    return out;
+  } finally { sc.done(); }
+}
+
+// bindings stay in module memory between redraws; freed when the binding object is garbage collected
+const rcBindFree = typeof FinalizationRegistry === 'function' ? new FinalizationRegistry(cell => { if (RC.ex && cell.h >= 0) RC.ex.bd_free(cell.h); }) : null;
+const rcBinds = new WeakMap();
+function rcBindingHandle(bd, topo, map, nf) {
+  let cell = rcBinds.get(bd);
+  if (cell && cell.tris === topo.tris && cell.map === map && cell.nf === nf && cell.tri === bd.tri) return cell.h;
+  if (!cell) { cell = { h: -1 }; rcBinds.set(bd, cell); if (rcBindFree) rcBindFree.register(bd, cell); }
+  if (cell.h >= 0) RC.ex.bd_free(cell.h);
+  const sc = rcScope(), m = bd.m, ml = map ? map.length : 0;
+  cell.h = RC.ex.bd_new(sc.put(Uint32Array, topo.tris), topo.tris.length, sc.put(Int32Array, bd.tri), m,
+    sc.put(Float32Array, bd.bary.subarray(0, m * 3)), sc.put(Float32Array, bd.off.subarray(0, m * 3)),
+    map ? sc.put(Int32Array, map) : 0, ml, map && nf ? sc.put(Float32Array, nf.subarray(0, ml * 3)) : 0);
+  sc.done();
+  Object.assign(cell, { tris: topo.tris, map, nf, tri: bd.tri });
+  return cell.h;
+}
+
+// Rust twin of evalBinding(P, N, topo, bd, outW, map, outPos, nf, outNrm). false = not handled, run the JS.
+function rcEvalBinding(P, N, topo, bd, outW, map, outPos, nf, outNrm) {
+  if (!isF32(P) || !isF32(N) || !isF32(outW) || !isF32(bd.bary) || !isF32(bd.off) || (outPos && !isF32(outPos)) || (outNrm && !isF32(outNrm))) return false;
+  const ex = RC.ex, m = bd.m, pm = topo.m, wantPos = !!(outPos && map), wantNrm = !!(wantPos && nf && outNrm);
+  const h = rcBindingHandle(bd, topo, wantPos ? map : null, wantPos ? nf || null : null);
+  const sc = rcScope();
+  try {
+    if (!ex.bd_eval(h, sc.put(Float32Array, P.subarray(0, pm * 3)), sc.put(Float32Array, N.subarray(0, pm * 3)), N.tan ? sc.put(Float32Array, N.tan.subarray(0, pm * 3)) : 0, pm, wantPos ? 1 : 0, wantNrm ? 1 : 0)) return false;
+    outW.set(sc.view(Float32Array, ex.bd_out_w(h), m * 3));
+    if (wantPos) outPos.set(sc.view(Float32Array, ex.bd_out_pos(h), map.length * 3));
+    if (wantNrm) outNrm.set(sc.view(Float32Array, ex.bd_out_nrm(h), map.length * 3));
+    return true;
+  } finally { sc.done(); }
+}
 /* ---------------- garment catalog ---------------- */
 const ICONS = {
   tee: 'M17 9l-9 6 4 7 5-3v21h14V19l5 3 4-7-9-6c-1 3-4 5-7 5s-6-2-7-5z',
@@ -2614,6 +2794,7 @@ function tick(now) {
   if (S.fitting || S.sculpting || S.measuring || S.exporting || S.accMode || S.zEditing) { /* pose held while fitting, sculpting, measuring or slicing */ }
   else if (S.mixer && S.action) S.mixer.update(dt);
   else if (S.skeleton) applyGenericPose(S.pose, time);
+  if (VS) vsFrame(dt);
   tickReveals(now);
   controls.update();
   if (typeof uiFrame === 'function') uiFrame(dt, now);
@@ -3000,6 +3181,7 @@ async function importGarment(file) {
     src.fileBuf = buf; src.fileName = file.name;
     S.busy = false;
     openFitting(src, null);
+    if (SETTINGS.exp.autoPlace) autoPlace(true);
     if (src.verts > 250000) toast(`${src.verts.toLocaleString()} vertices. Fitting may take a few seconds.`);
   } catch (err) {
     console.error(err); S.busy = false; status('Garment import failed');
@@ -3023,6 +3205,7 @@ function renderFitPanel() {
   $('#fitPose').innerHTML = rig ? POSE_SLIDERS.map(d => sliderHTML('pose', [d[0], d[1], d[2], d[3], d[4], 1], s.pose[d[0]] ?? 0)).join('')
     : '<p class="note">This character has no skeleton, so it cannot be posed. The garment will be fitted as a static mesh.</p>';
   $('#autoPose').hidden = !rig;
+  $('#autoPlaceRow').hidden = !SETTINGS.exp.autoPlace || !!F.accessory;
   if (s.fit.proxy === undefined) s.fit.proxy = 3;
   const cs = s.fit.cageSrc === 'avatar' || s.fit.cageSrc === 'custom' ? s.fit.cageSrc : 'garment';
   $('#fitFit').innerHTML = `<div class="row-l cage-src"><span class="lbl">Cage from${tipIcon('fit.cageSrc', 'Cage from')}</span><div class="mb-seg" role="group" aria-label="Cage source"><button type="button" data-csrc="garment" aria-pressed="${cs === 'garment'}">${F.accessory ? 'Object' : 'Garment'}</button><button type="button" data-csrc="avatar" aria-pressed="${cs === 'avatar'}">Avatar</button><button type="button" data-csrc="custom" aria-pressed="${cs === 'custom'}">Custom</button></div></div>` + (cs === 'custom' ? customCageHTML(s) : '') + FIT_SLIDERS.map(d => F.accessory && d[0] === 'proxy' ? ['proxy', d[1], 0.2, 8, 'cm', 0.1] : d).map(d => sliderHTML('fit', d, s.fit[d[0]], F.accessory && (d[0] === 'conform' || d[0] === 'smoothW'))).join('')
@@ -3303,6 +3486,193 @@ $('#fitSec').addEventListener('click', ev => {
   if (ev.target.closest('#resetPos') && F) { const p = F.src.place; p.xf = null; p.scale = 100; p.x = p.y = p.z = p.rot = p.tilt = 0; updateGhost(); fitGizmoAttach(); status('Position reset'); }
 });
 $('#garmentIn').addEventListener('change', ev => { const f = ev.target.files[0]; if (f) importGarment(f); ev.target.value = ''; });
+/* ---------- Auto place (experimental, Settings > Experimental > Auto place garments) ----------
+   Puts an imported garment on the body from the avatar's own landmarks, then matches the pose:
+   - the garment is read from its shape: trouser legs (two columns at the bottom), the shoulder line, the neckline
+     and the opening at the top;
+   - a few placements are tried: shoulders on the shoulder joints (tops, dresses, jumpsuits), crotch under the hip
+     joints (trousers), the waistband where the body's girth matches it (skirts and anything without shoulders or
+     legs), and the position it already has (garments exported together with this avatar);
+   - each is tried facing both ways and scored by how much of the garment would sit inside the body and how far the
+     rest floats away; the best one wins, the neckline (lower in front) settles front and back when it is clear;
+   - Auto-match pose then raises the arms and spreads the legs into the sleeves and trouser legs.
+   Only the Place values (x, y, z, rot, tilt; scale untouched) and the pose change. Nothing else in the fit does. */
+const AP_TIP = 'Places the garment on the body from the avatar\'s joints: shoulders on the shoulders, trousers under the hips, a skirt where its waistband fits. Then matches the pose. Check the result and adjust by hand if needed.';
+/* garment points relative to its own box centre, at the current Scale (world units). The surface is sampled by area
+   (about one point per square centimetre, capped), so a low-poly garment reads the same as a dense one. */
+function apSamples(src, max) {
+  max = max || 12000;
+  const s = src.baseScale * src.place.scale / 100, px = src.pivot.x, py = src.pivot.y, pz = src.pivot.z, tris = [];
+  let area = 0;
+  for (const p of src.parts) { const a = p.geo.attributes.position.array, ix = p.geo.index, n = ix ? ix.count : a.length / 3;
+    for (let t = 0; t < n; t += 3) { const i0 = ix ? ix.getX(t) : t, i1 = ix ? ix.getX(t+1) : t+1, i2 = ix ? ix.getX(t+2) : t+2;
+      const ux = (a[i1*3]-a[i0*3])*s, uy = (a[i1*3+1]-a[i0*3+1])*s, uz = (a[i1*3+2]-a[i0*3+2])*s, vx = (a[i2*3]-a[i0*3])*s, vy = (a[i2*3+1]-a[i0*3+1])*s, vz = (a[i2*3+2]-a[i0*3+2])*s;
+      const ar = Math.hypot(uy*vz-uz*vy, uz*vx-ux*vz, ux*vy-uy*vx) / 2; if (!(ar > 0)) continue; area += ar; tris.push(a, i0, i1, i2, ar); } }
+  const per = Math.max(1e-4, area / max), out = []; let acc = 0, seed = 1;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };   // fixed seed: same garment, same result
+  for (let k = 0; k < tris.length; k += 5) { const a = tris[k], i0 = tris[k+1], i1 = tris[k+2], i2 = tris[k+3]; acc += tris[k+4] / per;
+    while (acc >= 1) { acc -= 1; let u = rnd(), v = rnd(); if (u + v > 1) { u = 1 - u; v = 1 - v; } const w = 1 - u - v;
+      out.push(((a[i0*3]*w + a[i1*3]*u + a[i2*3]*v) - px) * s, ((a[i0*3+1]*w + a[i1*3+1]*u + a[i2*3+1]*v) - py) * s, ((a[i0*3+2]*w + a[i1*3+2]*u + a[i2*3+2]*v) - pz) * s); } }
+  if (out.length < 300) for (const p of src.parts) { const a = p.geo.attributes.position.array; for (let i = 0; i < a.length; i += 3) out.push((a[i] - px) * s, (a[i+1] - py) * s, (a[i+2] - pz) * s); }
+  return new Float32Array(out);
+}
+/* the garment's triangles in the sample frame (box centre, current Scale), all parts in one list */
+function apTris(src) {
+  const s = src.baseScale * src.place.scale / 100, P = [], tri = [];
+  for (const p of src.parts) { const a = p.geo.attributes.position.array, ix = p.geo.index, o = P.length / 3, n = ix ? ix.count : a.length / 3;
+    for (let i = 0; i < a.length; i += 3) P.push((a[i] - src.pivot.x) * s, (a[i+1] - src.pivot.y) * s, (a[i+2] - src.pivot.z) * s);
+    for (let t = 0; t < n; t++) tri.push(o + (ix ? ix.getX(t) : t)); }
+  return { P: new Float32Array(P), tri };
+}
+/* perimeter of the 2D convex hull of (x, z) pairs */
+function apHull(xz) {
+  const n = xz.length / 2; if (n < 3) return 0;
+  const idx = [...Array(n).keys()].sort((a, b) => xz[a*2] - xz[b*2] || xz[a*2+1] - xz[b*2+1]);
+  const cr = (o, a, b) => (xz[a*2] - xz[o*2]) * (xz[b*2+1] - xz[o*2+1]) - (xz[a*2+1] - xz[o*2+1]) * (xz[b*2] - xz[o*2]);
+  const lo = [], up = [];
+  for (const i of idx) { while (lo.length > 1 && cr(lo[lo.length-2], lo[lo.length-1], i) <= 0) lo.pop(); lo.push(i); }
+  for (let k = idx.length - 1; k >= 0; k--) { const i = idx[k]; while (up.length > 1 && cr(up[up.length-2], up[up.length-1], i) <= 0) up.pop(); up.push(i); }
+  const h = lo.slice(0, -1).concat(up.slice(0, -1)); let per = 0;
+  for (let k = 0; k < h.length; k++) { const a = h[k], b = h[(k + 1) % h.length]; per += Math.hypot(xz[a*2] - xz[b*2], xz[a*2+1] - xz[b*2+1]); }
+  return per;
+}
+/* the lowest height where a surface crosses the centre plane x = cx (within ylo..yhi): the crotch of a body or of trousers */
+function apCrossMin(P, tri, cx, ylo, yhi) {
+  let best = Infinity; const cut = (a, b) => { const xa = P[a*3] - cx, xb = P[b*3] - cx; if ((xa < 0) === (xb < 0)) return; const f = xa / (xa - xb), y = P[a*3+1] + (P[b*3+1] - P[a*3+1]) * f; if (y >= ylo && y <= yhi && y < best) best = y; };
+  for (let t = 0; t < tri.length; t += 3) { const a = tri[t], b = tri[t+1], c = tri[t+2]; cut(a, b); cut(b, c); cut(c, a); }
+  return best < Infinity ? best : null;
+}
+/* the avatar, unposed: torso slices, shoulder joints, crotch, facing */
+function apBody(bones) {
+  const B = S.B, { PB, NB } = posedBody(), n = B.n;
+  let minY = Infinity, maxY = -Infinity; for (let i = 0; i < n; i++) { const y = PB[i*3+1]; if (y < minY) minY = y; if (y > maxY) maxY = y; }
+  const h = maxY - minY, body = { PB, NB, h, minY, maxY, face: B.face || 1, cx: B.cx || 0, cz: B.cz || 0, crotchY: B.crotchY, neckY: B.neckY, hash: buildHash(PB, n, 0.04) };
+  const torso = i => B.label ? (B.label[i] === TORSO || B.label[i] === LEG) : true;
+  body.slice = (y, band) => { const xz = []; band = band || 0.012 * h;
+    for (let i = 0; i < n; i++) if (Math.abs(PB[i*3+1] - y) < band && torso(i)) xz.push(PB[i*3], PB[i*3+2]);
+    if (xz.length < 6) return null; let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+    for (let k = 0; k < xz.length; k += 2) { x0 = Math.min(x0, xz[k]); x1 = Math.max(x1, xz[k]); z0 = Math.min(z0, xz[k+1]); z1 = Math.max(z1, xz[k+1]); }
+    return { cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, w: x1 - x0, d: z1 - z0, girth: apHull(xz) }; };
+  // shoulder joints from the rig, or from the chest slice on an unrigged avatar
+  body.sh = {};
+  for (const sd of [1, -1]) {
+    const b = bones && bones.arm && bones.arm[sd];
+    if (b) { const p = b.getWorldPosition(new T.Vector3()); body.sh[sd] = { x: p.x, y: p.y, z: p.z }; }
+  }
+  if (!body.sh[1] || !body.sh[-1]) { const y = body.neckY - 0.06 * h, sl = body.slice(y) || { cx: body.cx, cz: body.cz, w: 0.36 * h / 1.75 };
+    for (const sd of [1, -1]) body.sh[sd] = { x: sl.cx + sd * sl.w * 0.42, y, z: sl.cz }; }
+  // the top of the shoulder over each joint (where a shoulder seam rests)
+  body.shTop = 0; let c = 0;
+  for (const sd of [1, -1]) { const j = body.sh[sd]; let top = -Infinity;
+    for (let i = 0; i < n; i++) { const x = PB[i*3], y = PB[i*3+1], z = PB[i*3+2];
+      if (Math.abs(x - j.x) < 0.025 * h / 1.75 && Math.abs(z - j.z) < 0.06 * h / 1.75 && y < body.neckY + 0.02 * h && y > j.y - 0.1 * h && y > top) top = y; }
+    if (top > -Infinity) { body.shTop += top; c++; } }
+  body.shTop = c ? body.shTop / c : (body.sh[1].y + body.sh[-1].y) / 2 + 0.04 * h / 1.75;
+  if (!(body.crotchY > minY)) body.crotchY = minY + 0.47 * h;
+  body.crotch = apCrossMin(PB, B.tri, body.cx, body.crotchY - 0.25 * h / 1.75, body.crotchY + 0.08 * h / 1.75);
+  if (body.crotch === null) body.crotch = body.crotchY - 0.06 * h / 1.75;
+  return body;
+}
+/* the garment's shape: legs, crotch, shoulder tops over the body's shoulder joints, top opening, neckline */
+function apGarment(g, body, gtri) {
+  const m = g.length / 3; let y0 = Infinity, y1 = -Infinity, x0 = Infinity, x1 = -Infinity;
+  for (let i = 0; i < m; i++) { const y = g[i*3+1], x = g[i*3]; if (y < y0) y0 = y; if (y > y1) y1 = y; if (x < x0) x0 = x; if (x > x1) x1 = x; }
+  const H = y1 - y0, W = x1 - x0, NB = 40, bins = Array.from({ length: NB }, () => []);
+  for (let i = 0; i < m; i++) bins[Math.min(NB - 1, Math.floor((g[i*3+1] - y0) / (H || 1) * NB))].push(i);
+  // columns per height: split the sorted x where a gap opens (two at the bottom = trouser legs)
+  const cols = bins.map(b => { if (b.length < 4) return []; const xs = b.map(i => g[i*3]).sort((a, c) => a - c), gap = Math.max(0.02, 0.06 * W), out = [[xs[0], xs[0]]];
+    for (let k = 1; k < xs.length; k++) { if (xs[k] - xs[k-1] > gap) out.push([xs[k], xs[k]]); else out[out.length-1][1] = xs[k]; } return out; });
+  const two = c => c.length === 2 && c[0][1] < (x0 + x1) / 2 + 0.25 * W && c[1][0] > (x0 + x1) / 2 - 0.25 * W;
+  let legs = 0, crotch = null;
+  for (let k = 0; k < NB * 0.6; k++) { if (two(cols[k])) { legs++; crotch = y0 + (k + 1) / NB * H; } else if (legs >= 3) break; }
+  const hasLegs = legs >= Math.max(3, NB * 0.15);
+  if (hasLegs && gtri) { const c = apCrossMin(gtri.P, gtri.tri, (x0 + x1) / 2, y0 + 0.05 * H, y0 + 0.92 * H); if (c !== null) crotch = c; }
+  // shoulder tops: highest garment point over each shoulder joint column (garment centred on the body in x)
+  const mid = (x0 + x1) / 2, out = { y0, y1, H, W, mid, hasLegs, crotch: hasLegs ? crotch : null, shTop: null, topGirth: 0, neckFrontBack: 0 };
+  const sw = Math.abs(body.sh[1].x - body.sh[-1].x) / 2; let st = 0, sc = 0;
+  for (const sd of [1, -1]) { let top = -Infinity; for (let i = 0; i < m; i++) if (Math.abs(g[i*3] - mid - sd * sw) < Math.max(0.03, 0.05 * W)) top = Math.max(top, g[i*3+1]); if (top > -Infinity) { st += top; sc++; } }
+  if (sc === 2 && W > 1.2 * sw) out.shTop = st / 2;
+  // the opening at the top (a waistband for skirts and trousers)
+  const xz = []; for (const i of bins[NB - 1].concat(bins[NB - 2])) xz.push(g[i*3], g[i*3+2]); out.topGirth = apHull(xz);
+  // neckline / rise: the top of the centre front against the centre back (the front is lower on almost every garment)
+  let ft = -Infinity, bt = -Infinity, zs = 0; for (let i = 0; i < m; i++) zs += g[i*3+2]; zs /= m || 1;
+  for (let i = 0; i < m; i++) { if (Math.abs(g[i*3] - mid) > Math.max(0.04, 0.06 * W)) continue; const y = g[i*3+1]; if (g[i*3+2] > zs) ft = Math.max(ft, y); else bt = Math.max(bt, y); }
+  out.neckFrontBack = ft > -Infinity && bt > -Infinity ? ft - bt : 0;   // in +z terms: > 0 means +z side is higher
+  return out;
+}
+/* how well a placement sits: what pokes into the body weighs most, then how far it floats (capped) */
+function apScore(g, body, rot, t) {
+  const m = g.length / 3, c = Math.cos(rot), s = Math.sin(rot), { PB, NB, hash } = body; let pen = 0, gap = 0, cnt = 0, miss = 0;
+  for (let i = 0; i < m; i += 2) {
+    const gx = g[i*3], gy = g[i*3+1], gz = g[i*3+2], x = t.x + c * gx + s * gz, y = t.y + gy, z = t.z - s * gx + c * gz;
+    const b = hash.nearest(x, y, z); if (b < 0) { miss++; continue; }
+    const d = (x - PB[b*3]) * NB[b*3] + (y - PB[b*3+1]) * NB[b*3+1] + (z - PB[b*3+2]) * NB[b*3+2];
+    if (d < 0) pen += Math.min(-d, 0.1); else gap += Math.min(d, 0.12); cnt++;
+  }
+  const all = cnt + miss || 1;
+  return (pen * 8 + gap + miss * 0.12) / all;
+}
+/* the placements to try, as a box-centre position t and a turn (0 or PI) */
+function apCandidates(g, gm, body, src) {
+  const out = [], rots = [0, Math.PI];
+  for (const rot of rots) {
+    const flip = rot ? -1 : 1, at = y => body.slice(y) || { cx: body.cx, cz: body.cz };
+    const cen = (y, tag, extra) => { const sl = at(y); out.push({ tag, rot, extra, t: { x: sl.cx - flip * gm.mid, y: null, z: sl.cz } }); return out[out.length - 1]; };
+    if (gm.shTop !== null) { const c = cen(body.shTop - 0.12 * body.h / 1.75, 'shoulders'); c.t.y = body.shTop + 0.004 - gm.shTop; }
+    if (gm.hasLegs) { const c = cen(body.crotch + 0.1 * body.h / 1.75, 'crotch'); c.t.y = body.crotch - 0.01 * body.h / 1.75 - gm.crotch; }
+    if (!gm.hasLegs || gm.shTop === null) {
+      // waistband: from the narrowest point of the waist down to the hips, it rests where the body is as wide as the band
+      const lo = body.crotch + 0.06 * body.h / 1.75, hi = body.crotch + 0.42 * body.h / 1.75, step = 0.01 * body.h / 1.75, rows = [];
+      for (let y = lo; y <= hi; y += step) { const sl = body.slice(y); if (sl) rows.push([y, sl.girth]); }
+      if (rows.length > 3 && gm.topGirth > 0) {
+        let wi = 0; for (let k = 0; k < rows.length; k++) if (rows[k][1] < rows[wi][1]) wi = k;
+        let y = rows[wi][0];
+        if (gm.topGirth > rows[wi][1]) { y = rows[0][0]; for (let k = wi; k >= 0; k--) if (rows[k][1] >= gm.topGirth * 0.98) { y = rows[k][0]; break; } }
+        const c = cen(y, 'waist'); c.t.y = y + 0.01 * body.h / 1.75 - gm.y1;
+      }
+    }
+  }
+  // where it is now (rot 0 or 180 only; a free gizmo turn keeps its own candidate out)
+  if (!src.place.xf && !src.place.tilt && (src.place.rot % 180 === 0)) {
+    const r = (((src.place.rot % 360) + 360) % 360) ? Math.PI : 0;
+    out.push({ tag: 'current', rot: r, t: { x: src.anchor.x + src.place.x / 100, y: src.anchor.y + src.place.y / 100, z: src.anchor.z + src.place.z / 100 } });
+  }
+  return out;
+}
+/* the whole step; quiet = run on import (no status unless it worked) */
+function autoPlace(quiet) {
+  if (!F || F.accessory || !S.B) return null;
+  const src = F.src, saved = { ...src.pose };
+  if (F.bones) applyFitPose({ armRaise: 0, armFwd: 0, elbow: 0, legSpread: 0, knee: 0, footPitch: 0, footTwist: 0 });
+  const body = apBody(F.bones), g = apSamples(src), gm = apGarment(g, body, apTris(src)), cands = apCandidates(g, gm, body, src);
+  let best = null;
+  for (const c of cands) { c.score = apScore(g, body, c.rot, c.t) * (c.tag === 'current' ? 0.9 : 1); if (!best || c.score < best.score) best = c; }
+  if (!best) { if (F.bones) applyFitPose(saved); if (!quiet) status('Could not find where this garment goes. Place it by hand.'); return null; }
+  // front and back: the neckline (or the front rise) is lower in front; turn it round when it clearly faces away
+  let rot = best.rot; const faceZ = body.face * (rot ? -1 : 1);   // which garment z ends up at the body's front
+  if (best.tag !== 'current' && Math.abs(gm.neckFrontBack) > 0.015 * body.h / 1.75 && Math.sign(gm.neckFrontBack) === Math.sign(faceZ)) {
+    const alt = cands.find(c => c.tag === best.tag && c.rot !== rot); if (alt) { best = alt; rot = alt.rot; }
+  }
+  // settle it: a short search around the chosen spot (up to 4 cm each way) for the least poking through and the smallest gaps
+  if (best.tag !== 'current') {
+    const t = { ...best.t }, t0 = { ...best.t }; let sc = apScore(g, body, rot, t);
+    for (const st of [0.02, 0.01, 0.005]) for (let pass = 0; pass < 4; pass++) { let moved = false;
+      for (const ax of ['y', 'x', 'z']) for (const sg of [1, -1]) { const tr = { ...t }; tr[ax] += sg * st; if (Math.abs(tr[ax] - t0[ax]) > 0.04) continue;
+        const v = apScore(g, body, rot, tr); if (v < sc - 1e-6) { sc = v; t.x = tr.x; t.y = tr.y; t.z = tr.z; moved = true; } }
+      if (!moved) break; }
+    best = { ...best, t, score: sc };
+  }
+  const p = src.place; p.xf = null; p.tilt = 0; p.rot = rot ? 180 : 0;
+  p.x = Math.round((best.t.x - src.anchor.x) * 1000) / 10; p.y = Math.round((best.t.y - src.anchor.y) * 1000) / 10; p.z = Math.round((best.t.z - src.anchor.z) * 1000) / 10;
+  updateGhost(); if (typeof fitGizmoAttach === 'function') fitGizmoAttach();
+  src.autoPlaced = { tag: best.tag, score: +best.score.toFixed(4) };
+  const what = { shoulders: 'shoulders on the shoulders', crotch: 'trousers under the hips', waist: 'waistband where it fits', current: 'kept where it was' }[best.tag];
+  if (F.bones) { applyFitPose(saved); autoMatch(); }
+  status(`Auto placed ${src.name}: ${what}${F.bones ? ', pose matched' : ''}. Adjust by hand if needed.`);
+  return best;
+}
+$('#autoPlace') && $('#autoPlace').addEventListener('click', () => autoPlace(false));
+if ($('#tipAutoPlace')) { $('#tipAutoPlace').dataset.tip = AP_TIP; $('#tipAutoPlace').setAttribute('aria-label', 'About Auto place: ' + AP_TIP); }
 // file drop chooser
 let pendingFile = null;
 function chooseFile(f) {
@@ -3321,7 +3691,9 @@ $('#chooser').addEventListener('click', ev => {
 var K = null;
 const RANK = { socks: 1, bottom: 2, top: 3, dress: 3, hat: 4, hands: 4, outer: 5, feet: 6 };
 const WELD = new WeakMap();
-const rankOf = e => e.def.custom ? 5 : (RANK[e.def.slot] || 3);
+/* imported garments rank by their wardrobe section (trousers under a top, a coat over both); Unsorted keeps the old place, on the outside */
+const TAG_RANK = { bottoms: 2, tops: 3, full: 3, acc: 4, outer: 5, shoes: 6, unsorted: 5 };
+const rankOf = e => e.def.custom ? (TAG_RANK[e.def.tag] || 5) : (RANK[e.def.slot] || 3);
 function syncLayerOrder() {
   S.layerOrder = S.layerOrder.filter(id => S.equipped.has(id));
   for (const [id, e] of S.equipped) if (!S.layerOrder.includes(id)) {
@@ -3350,12 +3722,14 @@ function captureFit(e) {
     deformFromProxy(e);
   } else if (d) { e.sculptDelta = null; toast(`Sculpting on ${e.def.name} was cleared because the garment was rebuilt with a new shape.`); }
   liqReapply(e);
+  easeReapply(e);
   if (e.detail && e.proxy && !e.proxy.acc) {   // sculpting done on the garment itself rides on the new cage result
     const tg = targetsOf(e);
     if (e.detail.length !== tg.length || !e.detail.every((x, k) => x && x.length === tg[k].geometry.attributes.position.array.length)) { e.detail = null; toast(`Garment sculpting on ${e.def.name} was cleared because the garment was rebuilt with a new shape.`); }
     else deformFromProxy(e);
   }
   if (typeof glPostApply === 'function') glPostApply(e, true);
+  wrkReapply(e);
 }
 function snapBones() { return S.skeleton ? (S.poseBones || S.skeleton.bones).map(b => [b.position.clone(), b.quaternion.clone(), b.scale.clone()]) : null; }
 function restoreBones(s) { if (!s) return; (S.poseBones || S.skeleton.bones).forEach((b, i) => { if (!s[i]) return; b.position.copy(s[i][0]); b.quaternion.copy(s[i][1]); b.scale.copy(s[i][2]); }); S.charRoot.updateMatrixWorld(true); }
@@ -3460,6 +3834,7 @@ function featherPush(wd, D, hit, blend, paint) {
 const LF_DEFAULT = () => ({ on: false, balance: 50, levels: 1, inf: {} });
 const lfOf = e => e.lforce || (e.lforce = LF_DEFAULT());
 function resolveLayers() {
+  if (VS) vsStop(true);   // the viewport simulation runs on the shapes from before; it starts again from the new ones
   syncLayerOrder();
   if (K) endSculpt();
   if (!S.B || !S.charRoot) { renderLayers(); return; }
@@ -3483,6 +3858,12 @@ function resolveLayers() {
       const wd = worldData(t, mats);
       if (innerH && !e.noRecv) {
         const D = new Float32Array(wd.m * 3), hit = new Uint8Array(wd.m), tgt = new Float32Array(wd.m).fill(gapE);
+        // a cage is pushed straight out along its own normal, never slid sideways along the layer underneath: sliding shears the
+        // cage cells, their frames turn and thick parts riding far out on them (belts, buckles, pockets) come apart
+        const CN = e.proxy && !isAcc(e) && t === e.proxy.mesh ? weldedNormals(wd, body) : null;
+        const pushAt = (i, q, s, A) => { if (!CN) { A[i*3] += IN[q*3] * s; A[i*3+1] += IN[q*3+1] * s; A[i*3+2] += IN[q*3+2] * s; return; }
+          const c = Math.max(0.35, CN[i*3] * IN[q*3] + CN[i*3+1] * IN[q*3+1] + CN[i*3+2] * IN[q*3+2]), u = Math.min(s / c, s * 3);
+          A[i*3] += CN[i*3] * u; A[i*3+1] += CN[i*3+1] * u; A[i*3+2] += CN[i*3+2] * u; };
         if (anyGive) {
           // every point of a giving inner layer looks at this layer as it arrives and takes its share of the overlap
           const W0 = wd.W, oh = buildHash(W0, wd.m, 0.02);
@@ -3506,7 +3887,7 @@ function resolveLayers() {
               const g = segGive[IO[q]];
               if (g > 0) tgt[i] = gapE - (gapE - d) * g;
             }
-            if (d < tgt[i]) { const s = tgt[i] - d; D[i*3] += IN[q*3] * s; D[i*3+1] += IN[q*3+1] * s; D[i*3+2] += IN[q*3+2] * s; hit[i] = 1; }
+            if (d < tgt[i]) { pushAt(i, q, tgt[i] - d, D); hit[i] = 1; }
           }
           if (round < 2) smoothField(D, 3, wd.w, 2);
         }
@@ -3520,7 +3901,7 @@ function resolveLayers() {
           const ox = x - IP[q*3], oy = y - IP[q*3+1], oz = z - IP[q*3+2];
           if (ox*ox + oy*oy + oz*oz > 0.0025) continue;
           const d = ox * IN[q*3] + oy * IN[q*3+1] + oz * IN[q*3+2];
-          if (d < tgt[i]) { const s = tgt[i] - d; D[i*3] += IN[q*3] * s; D[i*3+1] += IN[q*3+1] * s; D[i*3+2] += IN[q*3+2] * s; }
+          if (d < tgt[i]) pushAt(i, q, tgt[i] - d, D);
         }
         if (accM) for (let i = 0; i < wd.m; i++) { D[i*3] *= accM[i]; D[i*3+1] *= accM[i]; D[i*3+2] *= accM[i]; }   // solid parts are never pushed
         for (let i = 0; i < wd.m; i++) if (D[i*3] || D[i*3+1] || D[i*3+2]) { addDelta(wd, i, D[i*3], D[i*3+1], D[i*3+2]); moved = true; }
@@ -3779,6 +4160,7 @@ function sculptCancel() {
   editTargetsOf(e).forEach((t, k) => { const p = t.geometry.attributes.position; if (ss.pos[k] && ss.pos[k].length === p.array.length) { p.array.set(ss.pos[k]); p.needsUpdate = true; if (!e.proxy) t.geometry.computeVertexNormals(); } });
   e.fitPos = ss.fitPos; e.sculptDelta = ss.sculptDelta; if (K.liquidMode) e.liq = ss.liq; if (K.clothMode) e.cloth = ss.cloth;
   e.sculptAmt = ss.sculptAmt; e.detail = ss.detail; e.pinW = ss.pinW;
+  if (K.wrinkleMode) { e.wrk = ss.wrk; e.wrkD = ss.wrkD; e.wrkN = ss.wrkN; }
   const bm = K.blendMode, b0 = K.blend0, cm = K.clothMode;
   deformFromProxy(e);
   endSculpt();
@@ -3788,6 +4170,7 @@ function sculptCancel() {
 function endSculpt() {
   if (!K) return;
   lqFlush(); if (K.clothMode) { clStop(true); clArrows(false); }
+  if (K.wrinkleMode) { K.wrkDraw = null; wrkHide(); }
   const e = K.e;
   showBlendPaint(false);
   if (K.isolated) isolateView(K, false);
@@ -4056,6 +4439,7 @@ function endStroke() {
   if (brush.tool === 'blend' && K.painted) { saveItem(K.e); reapplyTransition(); }
 }
 function sculptUndo() {
+  if (K && K.wrinkleMode) { wrkUndoStep(false); return; }
   if (K && K.clothMode) { clUndoStep(false); return; }
   lqFlush(); sculptBake();
   if (!K || !K.undo.length) { toast('Nothing to undo.'); return; }
@@ -4069,6 +4453,7 @@ function sculptUndo() {
   status('Undid last stroke'); renderSculptBox();
 }
 function sculptRedo() {
+  if (K && K.wrinkleMode) { wrkUndoStep(true); return; }
   if (K && K.clothMode) { clUndoStep(true); return; }
   lqFlush(); sculptBake();
   if (!K || !K.redo || !K.redo.length) { toast('Nothing to redo.'); return; }
@@ -4136,6 +4521,7 @@ stage.addEventListener('pointerdown', ev => {
   const nav = (typeof VIEW !== 'undefined' && VIEW.orbit) || 'default';
   if (nav === 'maya' && ev.altKey) return; // Alt+LMB orbits in Maya mode
   const h = sculptHit(ev); if (!h) return;
+  if (K.wrinkleMode) { controls.enabled = false; ev.preventDefault(); try { canvas.setPointerCapture(ev.pointerId); } catch (e) { /* ok */ } wrkDown(h, ev.button === 2); return; }
   controls.enabled = false; ev.preventDefault();
   try { canvas.setPointerCapture(ev.pointerId); } catch (e) { /* ok */ }
   if (K.clothMode) {   // cloth mask paint: its own undo, the shape is never touched
@@ -4162,12 +4548,13 @@ stage.addEventListener('pointermove', ev => {
     if (st) { st.value = Math.round(brush.strength); $('#bo-strength').textContent = `${Math.round(brush.strength)}%`; }
     return;
   }
+  if (K.wrinkleMode) { const h = ev.target === canvas ? sculptHit(ev) : null; showRing(h); if (h) ring.scale.setScalar(Math.max(0.004, K.e.wrk.sets[K.wrkSet || 0].width / 200)); if (K.wrkDraw) wrkMove(h); return; }
   if (K.stroke && brush.tool === 'grab') { moveGrab(ev); return; }
   if (K.stroke && K.stroke.liq) { if (!K.stroke.settling) moveLiquid(ev); return; }
   const h = ev.target === canvas ? sculptHit(ev) : null; showRing(h);
   if (K.stroke && h && h.point.distanceTo(K.stroke.last) > brush.radius / 100 * 0.12) { dab(h, K.stroke.invert); K.stroke.last.copy(h.point); }
 }, true);
-window.addEventListener('pointerup', () => { if (bAdj) { bAdj = null; if (!spaceDown) hud().hidden = true; } if (K && K.stroke) endStroke(); controls.enabled = true; });
+window.addEventListener('pointerup', () => { if (bAdj) { bAdj = null; if (!spaceDown) hud().hidden = true; } if (K && K.wrkDraw) wrkUp(); if (K && K.stroke) endStroke(); controls.enabled = true; });
 window.addEventListener('keyup', ev => { if (ev.code === 'Space') { spaceDown = false; if (!bAdj) hud().hidden = true; } });
 window.addEventListener('blur', () => { spaceDown = false; });
 window.addEventListener('keydown', ev => {
@@ -5124,6 +5511,7 @@ function closestTri(px, py, pz, P, a, b, c, o) {
 }
 // closest point on the body surface with an interpolated normal and a signed distance
 function bodySurface(PB, NB) {
+  if (rustCoreOn()) return rcBodySurface(PB, NB);   // Rust twin (core/src/body_surface.rs), same results
   const B = S.B, V = bodyVT(), tri = B.tri, nt = tri.length / 3;
   const fine = buildHash(PB, B.n, 0.025), coarse = buildHash(PB, B.n, 0.15);
   const stamp = new Int32Array(nt); let tick = 0;
@@ -5186,14 +5574,19 @@ function fcCageValues(e, mode) {
       out[i] = b > 1e-6 ? a / b : 1; }
   } else {
     const B = S.B, surf = bodySurface(B.pos, B.nrm), N = proxyNormals(P, topo, px.fs);
-    for (let i = 0; i < pm; i++) { const q = surf.query(P[i*3], P[i*3+1], P[i*3+2]); if (!q) { out[i] = 0; continue; }
-      const facing = N[i*3]*q.nx + N[i*3+1]*q.ny + N[i*3+2]*q.nz, d = Math.abs(q.d);
+    const Q = surf.queryBatch ? surf.queryBatch(P, pm) : null;   // Rust: all points in one call
+    for (let i = 0; i < pm; i++) {
+      let qd, qnx, qny, qnz;
+      if (Q) { if (!Q[i*5]) { out[i] = 0; continue; } qd = Q[i*5+1]; qnx = Q[i*5+2]; qny = Q[i*5+3]; qnz = Q[i*5+4]; }
+      else { const q = surf.query(P[i*3], P[i*3+1], P[i*3+2]); if (!q) { out[i] = 0; continue; } qd = q.d; qnx = q.nx; qny = q.ny; qnz = q.nz; }
+      const facing = N[i*3]*qnx + N[i*3+1]*qny + N[i*3+2]*qnz, d = Math.abs(qd);
       out[i] = facing < 0.2 || d > 0.045 ? 0 : d > 0.025 ? 0.5 : 1; }
   }
   return out;
 }
 function fitCheckApply(e) {
   fitCheckClear(e);
+  const fcT0 = performance.now();
   const V = FC_VIEWS[FC.mode]; if (!V || !e || !e.mesh || !e.proxy || !e.proxy.binds) return;
   const px = e.proxy, tr = px.topo.tris, ts = targetsOf(e), cols = V.segs.map(s => fcRGB(s.c)), counts = V.segs.map(() => 0);
   let surf = null, mats = null, cv = null;
@@ -5206,9 +5599,11 @@ function fitCheckApply(e) {
     let segW = null;
     if (FC.mode === 'clip') {
       const wd = worldData(t, mats), W = wd.W; segW = new Uint8Array(wd.m);
-      for (let i = 0; i < wd.m; i++) { const x = W[i*3], y = W[i*3+1], z = W[i*3+2];
-        const v = surf.fine.nearest(x, y, z); let d = 0.06;
-        if (v >= 0 && Math.hypot(x - surf.PB[v*3], y - surf.PB[v*3+1], z - surf.PB[v*3+2]) < 0.06) { const q = surf.query(x, y, z); if (q) d = q.d; }
+      const D = surf.clipBatch ? surf.clipBatch(W, wd.m) : null;   // Rust: all points in one call
+      for (let i = 0; i < wd.m; i++) { let d = 0.06;
+        if (D) d = D[i];
+        else { const x = W[i*3], y = W[i*3+1], z = W[i*3+2], v = surf.fine.nearest(x, y, z);
+          if (v >= 0 && Math.hypot(x - surf.PB[v*3], y - surf.PB[v*3+1], z - surf.PB[v*3+2]) < 0.06) { const q = surf.query(x, y, z); if (q) d = q.d; } }
         segW[i] = segOf(d); counts[segW[i]]++; }
       for (let j = 0; j < n; j++) { const c = cols[segW[wd.w.map[j]]]; col[j*3] = c[0]; col[j*3+1] = c[1]; col[j*3+2] = c[2]; }
     } else {
@@ -5230,6 +5625,7 @@ function fitCheckApply(e) {
     t.parent.add(o); e.fcOverlay.push(o);
   });
   e.fcFor = FC.mode; e.fcMesh = e.mesh; e.fcCounts = counts;
+  console.info(`Fit check ${FC.mode}: ${(performance.now() - fcT0).toFixed(1)} ms (${rustCoreOn() ? 'Rust' : 'JS'})`);
 }
 function fitCheckSync(force) {
   const tg = FC.mode !== 'off' ? fitCheckTarget() : null;
@@ -5282,11 +5678,14 @@ function renderSculptBox() {
       <button class="btn block" type="button" id="sculptGo"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 16c3 0 4-1.5 4-3.5a2.5 2.5 0 0 1 5 0c0 2-2 3.5-5 3.5M11 9.5l5.5-6"/></svg>Sculpt garment</button>
       ${e.def.custom ? `<button class="btn block" type="button" id="gLattice">${MIc('<rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M3 10h14M10 3v14"/><circle cx="10" cy="10" r="1.6"/>')}Lattice deform${(e.glatt || []).length ? `<span class="tg-val">${e.glatt.length} active</span>` : ''}</button>` : ''}
       ${SETTINGS.exp.liquidCage ? `<button class="btn block" type="button" id="gLiquid">${MIc('<path d="M10 2.8c2.6 3.3 4.6 5.9 4.6 8.6a4.6 4.6 0 0 1-9.2 0c0-2.7 2-5.3 4.6-8.6z"/><path d="M7.8 12.2a2.3 2.3 0 0 0 2 2"/>')}Liquid cage<span class="exp-tag" style="margin-left:auto">Experimental</span></button>` : ''}
+      ${SETTINGS.exp.wrinkles && wrkOn(e) ? `<button class="btn block" type="button" id="gWrinkle">${MIc('<path d="M3 7c2-2 3 2 5 0s3 2 5 0 3 2 4 0"/><path d="M3 12c2-2 3 2 5 0s3 2 5 0 3 2 4 0"/>')}Wrinkle lines${e.wrk && e.wrk.lines && e.wrk.lines.length ? `<span class="tg-val">${e.wrk.lines.length}</span>` : ''}<span class="exp-tag" style="margin-left:${e.wrk && e.wrk.lines && e.wrk.lines.length ? '8px' : 'auto'}">Experimental</span></button>` : ''}
+      ${easeHTML(e)}
       ${layerTransHTML(e)}
       ${layerForcesHTML(e)}
       ${SETTINGS.exp.clothSim ? `<button class="btn block" type="button" id="gCloth">${MIc(CL_IC.cloth)}Cloth dynamics<span class="exp-tag" style="margin-left:auto">Experimental</span></button>` : ''}`;
     return;
   }
+  if (K.wrinkleMode) { box.innerHTML = wrinklePanelHTML(e, nm); return; }
   if (K.blendMode) { box.innerHTML = blendPanelHTML(e, nm); return; }
   if (K.liquidMode) { box.innerHTML = liquidPanelHTML(e, nm); return; }
   if (K.clothMode) { box.innerHTML = clothPanelHTML(e, nm); return; }
@@ -5331,6 +5730,462 @@ $('#sculptBox').addEventListener('change', ev => {
 });
 renderSculptBox(); renderLayers();
 
+/* ---------- Ease (Garment options): loosen the whole garment or shrink it closer to the body ----------
+   A layer on top of the fit, like Sculpt and Liquid cage: every cage point (or every point of a garment without a cage)
+   moves along the skin normal by e.easeAmt cm. Shrinking stops short of the skin (EASE_FLOOR, plus the cage's own offset)
+   and the field is smoothed, so a point that hits the floor never tears away from its neighbours.
+   e.easeAmt is what is saved; e.easeD (per target, bind space, same layout as the position array) is what is applied now,
+   kept so it can be taken off exactly. The fitted shape (fitPos) holds it, so layers, sculpting and export all see it. */
+const EASE_MIN = -3, EASE_MAX = 6, EASE_FLOOR = 0.002;
+const EASE_TIP = 'Loosens the whole garment (right) or shrinks it closer to the body (left), in cm, on top of the fit. Shrinking stops before the skin. Layers on top update when you let go. 0 turns it off.';
+const easeOn = e => !!e && !isAcc(e) && editTargetsOf(e).length > 0;
+/* take the current Ease off the garment and its fitted shape */
+function easeRemove(e) {
+  const D = e.easeD; if (!D) return;
+  editTargetsOf(e).forEach((t, k) => { const pa = t.geometry.attributes.position, p = pa.array, fp = e.fitPos && e.fitPos[k], d = D[k];
+    if (!d || d.length !== p.length) return;
+    for (let i = 0; i < p.length; i++) if (d[i]) { p[i] -= d[i]; if (fp && fp.length === p.length) fp[i] -= d[i]; }
+    pa.needsUpdate = true; });
+  e.easeD = null;
+}
+/* put e.easeAmt on the garment, starting from its fitted shape (without Ease) */
+function easeApply(e) {
+  const amt = Math.max(EASE_MIN, Math.min(EASE_MAX, +e.easeAmt || 0)) / 100; e.easeAmt = amt * 100;
+  const ts = editTargetsOf(e); if (!ts.length) return;
+  if (!e.fitPos || e.fitPos.length !== ts.length) e.fitPos = ts.map(t => t.geometry.attributes.position.array.slice());
+  // start from the fitted shape (drops any push from the layers underneath until they are resolved again)
+  ts.forEach((t, k) => { const pa = t.geometry.attributes.position; if (e.fitPos[k].length === pa.array.length) { pa.array.set(e.fitPos[k]); pa.needsUpdate = true; } });
+  if (!amt) { e.easeD = null; easeRefresh(e); return; }
+  const snap = snapBones(); restPose();
+  const mats = currentMats(), body = bodyRest(), cage = !!e.proxy, floor = EASE_FLOOR + (cage ? e.proxy.size * 0.15 : 0);
+  const WD = ts.map(t => worldData(t, mats)), FF = WD.map(wd => {
+    const m = wd.m, F = new Float32Array(m * 3);
+    for (let i = 0; i < m; i++) {
+      const x = wd.W[i*3], y = wd.W[i*3+1], z = wd.W[i*3+2];
+      let b = body.fine.nearest(x, y, z); if (b < 0) b = body.coarse.nearest(x, y, z); if (b < 0) continue;
+      const nx = body.NB[b*3], ny = body.NB[b*3+1], nz = body.NB[b*3+2], d = (x - body.PB[b*3]) * nx + (y - body.PB[b*3+1]) * ny + (z - body.PB[b*3+2]) * nz;
+      const s = amt < 0 ? Math.max(amt, Math.min(0, floor - d)) : amt;   // shrink only down to the floor; already closer stays put
+      F[i*3] = nx * s; F[i*3+1] = ny * s; F[i*3+2] = nz * s;
+    }
+    smoothField(F, 3, wd.w, 3);
+    return F;
+  });
+  // world delta -> bind space per original vertex, written on top of the fitted shape (and taken off again before a rewrite)
+  e.easeD = ts.map(t => new Float32Array(t.geometry.attributes.position.array.length));
+  const write = () => ts.forEach((t, k) => {
+    const wd = WD[k], F = FF[k], pa = t.geometry.attributes.position, p = pa.array, fp = e.fitPos[k], out = e.easeD[k], A = wd.Ai, map = wd.w.map;
+    for (let q = 0; q < p.length; q++) { p[q] -= out[q]; fp[q] -= out[q]; }
+    for (let j = 0; j < map.length; j++) { const i = map[j], o = i * 9, x = F[i*3], y = F[i*3+1], z = F[i*3+2];
+      out[j*3] = A[o]*x + A[o+3]*y + A[o+6]*z; out[j*3+1] = A[o+1]*x + A[o+4]*y + A[o+7]*z; out[j*3+2] = A[o+2]*x + A[o+5]*y + A[o+8]*z; }
+    for (let q = 0; q < p.length; q++) { p[q] += out[q]; fp[q] += out[q]; }
+    pa.needsUpdate = true; });
+  write();
+  // a cage carries the garment: parts of it can sit inside the cage, so check the garment itself and hold the cage back
+  // wherever the garment would now go into the skin (only where it was clear of the skin in the fit)
+  if (cage && ts.length === 1) {
+    const wd = WD[0], F = FF[0], ch = buildHash(wd.W, wd.m, Math.max(0.02, e.proxy.size)), base = new Map();
+    const gapOf = (x, y, z, o) => { let b = body.fine.nearest(x, y, z); if (b < 0) b = body.coarse.nearest(x, y, z); if (b < 0) return null;
+      o.nx = body.NB[b*3]; o.ny = body.NB[b*3+1]; o.nz = body.NB[b*3+2]; return (x - body.PB[b*3]) * o.nx + (y - body.PB[b*3+1]) * o.ny + (z - body.PB[b*3+2]) * o.nz; };
+    // the garment's own clearance in the fit, before any Ease
+    const fitW = (() => { const sv = e.easeD[0].slice(), pa = ts[0].geometry.attributes.position, p = pa.array;
+      for (let q = 0; q < p.length; q++) p[q] -= sv[q]; deformFromProxy(e); const g = targetsOf(e).map(t => worldData(t, mats).W);
+      for (let q = 0; q < p.length; q++) p[q] += sv[q]; pa.needsUpdate = true; return g; })();
+    const o = {};
+    for (let round = 0; round < 4; round++) {
+      deformFromProxy(e);
+      const G = new Float32Array(wd.m * 3); let any = false;
+      targetsOf(e).forEach((t, k) => { const W = worldData(t, mats).W, W0 = fitW[k];
+        for (let i = 0; i < W.length / 3; i++) {
+          const d = gapOf(W[i*3], W[i*3+1], W[i*3+2], o); if (d === null || d >= EASE_FLOOR) continue;
+          let d0 = base.get(k * 1e7 + i); if (d0 === undefined) { const oo = {}; d0 = W0 && W0.length === W.length ? gapOf(W0[i*3], W0[i*3+1], W0[i*3+2], oo) : null; base.set(k * 1e7 + i, d0); }
+          const want = d0 === null ? EASE_FLOOR : Math.min(EASE_FLOOR, d0); if (d >= want - 1e-4) continue;   // it was already this close in the fit
+          const c = ch.nearest(W[i*3], W[i*3+1], W[i*3+2]); if (c < 0) continue;
+          const need = (want - d) * 1.15, cur = Math.hypot(G[c*3], G[c*3+1], G[c*3+2]);
+          if (need > cur) { G[c*3] = o.nx * need; G[c*3+1] = o.ny * need; G[c*3+2] = o.nz * need; any = true; } } });
+      if (!any) break;
+      // spread to the neighbouring cage points and smooth, so the hold-back is a gentle bulge, not a spike
+      const st = wd.w.start, nbr = wd.w.nbr, H = G.slice();
+      for (let i = 0; i < wd.m; i++) { let bv = G[i*3]**2 + G[i*3+1]**2 + G[i*3+2]**2, bi = i;
+        for (let q = st[i]; q < st[i+1]; q++) { const j = nbr[q], v = G[j*3]**2 + G[j*3+1]**2 + G[j*3+2]**2; if (v > bv) { bv = v; bi = j; } }
+        H[i*3] = G[bi*3]; H[i*3+1] = G[bi*3+1]; H[i*3+2] = G[bi*3+2]; }
+      smoothField(H, 3, wd.w, 2);
+      for (let q = 0; q < F.length; q++) F[q] += H[q];
+      write();
+    }
+  }
+  restoreBones(snap);
+  easeRefresh(e);
+}
+function easeRefresh(e) {
+  if (e.proxy) { if (typeof liqRefresh === 'function') liqRefresh(e); else deformFromProxy(e); }
+  else editTargetsOf(e).forEach(t => { t.geometry.computeVertexNormals(); t.geometry.computeBoundingSphere(); });
+}
+/* after every (re)fit, from captureFit: the new fit has no Ease yet */
+function easeReapply(e) { e.easeD = null; if (e.easeAmt && easeOn(e)) easeApply(e); }
+/* the slider */
+function easeSet(e, v, done) {
+  if (!easeOn(e) || S.busy || K) return;
+  easeRemove(e); e.easeAmt = Math.round(v * 10) / 10; easeApply(e);
+  if (done) { if (typeof saveItem === 'function') saveItem(e); relayer(); if (typeof scheduleSave === 'function') scheduleSave(); }
+}
+const easeFmt = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + ' cm';
+function easeHTML(e) {
+  if (!easeOn(e)) return '';
+  const v = Math.round((e.easeAmt || 0) * 10) / 10;
+  return `<div class="sliders g-ease"><div class="sl"><label for="gEase"><span class="lbl">Ease<span class="tip" tabindex="0" role="button" data-tip="${EASE_TIP}" aria-label="About Ease">?</span></span><output id="gEaseOut">${v ? easeFmt(v) : 'fitted'}</output></label>
+    <input type="range" id="gEase" min="${EASE_MIN}" max="${EASE_MAX}" step="0.1" value="${v}" aria-label="Ease"></div></div>`;
+}
+let easeLive = 0;
+$('#sculptBox').addEventListener('input', ev => {
+  if (ev.target.id !== 'gEase') return; const e = S.selected && S.equipped.get(S.selected); if (!e) return;
+  const v = +ev.target.value, o = $('#gEaseOut'); if (o) o.textContent = v ? easeFmt(v) : 'fitted';
+  cancelAnimationFrame(easeLive); easeLive = requestAnimationFrame(() => easeSet(e, v, false));
+});
+$('#sculptBox').addEventListener('change', ev => {
+  if (ev.target.id !== 'gEase') return; const e = S.selected && S.equipped.get(S.selected); if (!e) return;
+  cancelAnimationFrame(easeLive); easeSet(e, +ev.target.value, true);
+  status(e.easeAmt ? `Ease on ${e.def.name}: ${easeFmt(e.easeAmt)}` : `Ease on ${e.def.name} back to the fit`);
+});
+$('#sculptBox').addEventListener('dblclick', ev => {   // double click the slider: back to the fit
+  if (ev.target.id !== 'gEase') return; const e = S.selected && S.equipped.get(S.selected); if (!e) return;
+  ev.target.value = 0; const o = $('#gEaseOut'); if (o) o.textContent = 'fitted'; easeSet(e, 0, true);
+});
+/* ---------- Wrinkle lines (experimental, Settings > Experimental > Wrinkle lines) ----------
+   Draw lines on the cage; each belongs to one of three sets, and every set has its own Pinch, Width and Integrity.
+   - Pinch (mm): positive raises a fold with soft valleys either side, negative cuts a crease; the fabric also gathers a
+     little toward the line. Wrinkles taper toward the ends of the line.
+   - Width (cm): how wide the fold is.
+   - Integrity (%): resistance to flattening. Where a wrinkle would push the garment into the skin, 100% keeps it whole,
+     lower values let it flatten against the body.
+   The result is computed on the garment surface (finer than the cage) and baked as its own layer, like Sculpt:
+   e.wrk = { sets: [{ pinch, width, integ }] x3, lines: [{ set, p: [x, y, z, ...] in cage bind space }] } is what is saved,
+   e.wrkD (bind-space offsets per garment target) and e.wrkN (normal changes) are rebuilt from it after every fit and edit,
+   and deformFromProxy adds them on top of the cage result, so they follow refits, Ease, layers and the pose. */
+const WRK_COL = ['#ff6b57', '#ffc93c', '#4cc3ff'];
+const WRK_SETS = () => [{ pinch: 10, width: 2.5, integ: 50 }, { pinch: 6, width: 1.5, integ: 70 }, { pinch: -5, width: 1, integ: 90 }];
+const WRK_TIPS = {
+  draw: 'Draw on the cage to add a wrinkle line to the active set. Right click a line to remove it. Ctrl Z undoes the last change.',
+  pinch: 'How deep the wrinkle is, in mm. Positive raises a fold with soft valleys either side; negative cuts a crease into the fabric.',
+  width: 'How wide the fold is, in cm. Very narrow wrinkles need a garment with enough detail to show them.',
+  integ: 'Resistance to flattening. Where the wrinkle would push the garment into the skin, 100% keeps it whole, lower values let it flatten against the body.',
+  clearSet: 'Removes every line of the active set.',
+  clearAll: 'Removes all wrinkle lines from this garment.'
+};
+const wrkOn = e => !!e && !!e.proxy && !isAcc(e) && !e.proxy.acc;
+const wrkClone = W => W ? { sets: W.sets.map(s => ({ ...s })), lines: W.lines.map(l => ({ set: l.set, p: l.p.slice() })) } : null;
+function wrkEnsure(e) { if (!e.wrk || !Array.isArray(e.wrk.sets) || e.wrk.sets.length !== 3) e.wrk = { sets: WRK_SETS(), lines: (e.wrk && e.wrk.lines) || [] }; return e.wrk; }
+/* cage point conversions around the nearest cage vertex (affine, exact for that vertex's skinning) */
+function wrkCageFrame(e, mats) {
+  const wd = worldData(e.proxy.mesh, mats), hb = buildHash(wd.bind, wd.m, Math.max(0.01, e.proxy.size * (S.B.unit || 1))), hw = buildHash(wd.W, wd.m, Math.max(0.01, e.proxy.size));
+  const L = new Float32Array(wd.m * 9), M3 = new T.Matrix3();
+  for (let i = 0; i < wd.m; i++) { M3.fromArray(wd.Ai, i * 9).invert(); L.set(M3.elements, i * 9); }
+  return {
+    wd,
+    toWorld(x, y, z, out) { const c = hb.nearest(x, y, z); if (c < 0) { out[0] = x; out[1] = y; out[2] = z; return; } const o = c * 9, dx = x - wd.bind[c*3], dy = y - wd.bind[c*3+1], dz = z - wd.bind[c*3+2];
+      out[0] = wd.W[c*3] + L[o]*dx + L[o+3]*dy + L[o+6]*dz; out[1] = wd.W[c*3+1] + L[o+1]*dx + L[o+4]*dy + L[o+7]*dz; out[2] = wd.W[c*3+2] + L[o+2]*dx + L[o+5]*dy + L[o+8]*dz; },
+    toBind(x, y, z, out) { const c = hw.nearest(x, y, z); if (c < 0) { out[0] = x; out[1] = y; out[2] = z; return; } const o = c * 9, A = wd.Ai, dx = x - wd.W[c*3], dy = y - wd.W[c*3+1], dz = z - wd.W[c*3+2];
+      out[0] = wd.bind[c*3] + A[o]*dx + A[o+3]*dy + A[o+6]*dz; out[1] = wd.bind[c*3+1] + A[o+1]*dx + A[o+4]*dy + A[o+7]*dz; out[2] = wd.bind[c*3+2] + A[o+2]*dx + A[o+5]*dy + A[o+8]*dz; }
+  };
+}
+/* area-weighted normals of a welded world mesh */
+function wrkNormals(W, tris, m) {
+  const N = new Float32Array(m * 3);
+  for (let t = 0; t < tris.length; t += 3) { const a = tris[t], b = tris[t+1], c = tris[t+2];
+    const ux = W[b*3]-W[a*3], uy = W[b*3+1]-W[a*3+1], uz = W[b*3+2]-W[a*3+2], vx = W[c*3]-W[a*3], vy = W[c*3+1]-W[a*3+1], vz = W[c*3+2]-W[a*3+2];
+    const nx = uy*vz-uz*vy, ny = uz*vx-ux*vz, nz = ux*vy-uy*vx; for (const q of [a, b, c]) { N[q*3] += nx; N[q*3+1] += ny; N[q*3+2] += nz; } }
+  for (let i = 0; i < m; i++) { const l = Math.hypot(N[i*3], N[i*3+1], N[i*3+2]) || 1; N[i*3] /= l; N[i*3+1] /= l; N[i*3+2] /= l; }
+  return N;
+}
+/* rebuild e.wrkD / e.wrkN from e.wrk (rest pose, world space, then back to bind space) */
+function wrkCompute(e) {
+  if (!wrkOn(e)) return;
+  const W0 = e.wrk, lines = W0 && W0.lines.filter(l => l.p.length >= 6);
+  e.wrkD = null; e.wrkN = null;
+  if (!lines || !lines.length) { deformFromProxy(e); return; }
+  const snap = snapBones(); restPose();
+  deformFromProxy(e);   // the garment without wrinkles
+  const mats = currentMats(), body = bodyRest(), cf = wrkCageFrame(e, mats), tmp = [0, 0, 0];
+  // lines in world space, as segments with their running length (for the taper)
+  const L = lines.map(l => { const set = W0.sets[l.set] || W0.sets[0], n = l.p.length / 3, P = new Float32Array(n * 3), cum = new Float32Array(n);
+    for (let i = 0; i < n; i++) { cf.toWorld(l.p[i*3], l.p[i*3+1], l.p[i*3+2], tmp); P.set(tmp, i * 3); if (i) cum[i] = cum[i-1] + Math.hypot(P[i*3]-P[i*3-3], P[i*3+1]-P[i*3-2], P[i*3+2]-P[i*3-1]); }
+    const w = Math.max(0.002, set.width / 100), reach = w * 3; let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+    for (let i = 0; i < n; i++) { x0 = Math.min(x0, P[i*3]); x1 = Math.max(x1, P[i*3]); y0 = Math.min(y0, P[i*3+1]); y1 = Math.max(y1, P[i*3+1]); z0 = Math.min(z0, P[i*3+2]); z1 = Math.max(z1, P[i*3+2]); }
+    return { P, n, cum, len: cum[n-1], w, reach, pinch: set.pinch / 1000, integ: Math.max(0, Math.min(1, set.integ / 100)), box: [x0 - reach, y0 - reach, z0 - reach, x1 + reach, y1 + reach, z1 + reach] }; });
+  const floor = 0.002;
+  e.wrkD = []; e.wrkN = [];
+  targetsOf(e).forEach((t, k) => {
+    const gw = worldData(t, mats), m = gw.m, X = gw.W, N = wrkNormals(X, gw.w.tris, m), D = new Float32Array(m * 3), Ws = new Float32Array(m), Is = new Float32Array(m);
+    for (let i = 0; i < m; i++) {
+      const x = X[i*3], y = X[i*3+1], z = X[i*3+2], nx = N[i*3], ny = N[i*3+1], nz = N[i*3+2];
+      for (const l of L) {
+        const b = l.box; if (x < b[0] || y < b[1] || z < b[2] || x > b[3] || y > b[4] || z > b[5]) continue;
+        let best = Infinity, cx = 0, cy = 0, cz = 0, s = 0;
+        for (let q = 0; q < l.n - 1; q++) { const ax = l.P[q*3], ay = l.P[q*3+1], az = l.P[q*3+2], ex = l.P[q*3+3] - ax, ey = l.P[q*3+4] - ay, ez = l.P[q*3+5] - az;
+          const ee = ex*ex + ey*ey + ez*ez || 1e-12, f = Math.max(0, Math.min(1, ((x-ax)*ex + (y-ay)*ey + (z-az)*ez) / ee)), px = ax + ex*f, py = ay + ey*f, pz = az + ez*f, d2 = (x-px)**2 + (y-py)**2 + (z-pz)**2;
+          if (d2 < best) { best = d2; cx = px; cy = py; cz = pz; s = l.cum[q] + (l.cum[q+1] - l.cum[q]) * f; } }
+        // the line lies on the cage, the garment sits off it: measure across the surface, not through the gap
+        const gx = cx - x, gy = cy - y, gz = cz - z, gn = gx*nx + gy*ny + gz*nz; if (Math.abs(gn) > 0.05) continue;   // other side of the garment
+        const r = Math.hypot(gx - nx*gn, gy - ny*gn, gz - nz*gn); if (r > l.reach) continue;
+        // taper toward both ends (over a quarter of the line, at most three widths)
+        const fade = Math.min(l.len * 0.25, l.w * 3) || 1e-6, te = Math.max(0, Math.min(1, Math.min(s, l.len - s) / fade)), tau = te * te * (3 - 2 * te);
+        if (!tau) continue;
+        const u = r / l.w, g = Math.exp(-u * u), h = l.pinch * tau * (1 - 2 * u * u) * g;   // fold (or crease) with valleys either side
+        let tx = cx - x, ty = cy - y, tz = cz - z; const tn = tx*nx + ty*ny + tz*nz; tx -= nx*tn; ty -= ny*tn; tz -= nz*tn;
+        const tl = Math.hypot(tx, ty, tz), gather = tl > 1e-6 ? Math.min(r, Math.abs(l.pinch) * 0.6 * tau * u * Math.exp(0.5 - u * u)) / tl : 0;   // the fabric gathers toward the line
+        D[i*3] += nx * h + tx * gather; D[i*3+1] += ny * h + ty * gather; D[i*3+2] += nz * h + tz * gather;
+        const a = Math.abs(h) + 1e-9; Ws[i] += a; Is[i] += a * l.integ;
+      }
+    }
+    // Integrity: where the wrinkle would take the garment into the skin, let it flatten by (1 - integrity)
+    for (let i = 0; i < m; i++) {
+      if (!Ws[i]) continue; const x = X[i*3] + D[i*3], y = X[i*3+1] + D[i*3+1], z = X[i*3+2] + D[i*3+2];
+      let b = body.fine.nearest(x, y, z); if (b < 0) continue;
+      const bx = body.NB[b*3], by = body.NB[b*3+1], bz = body.NB[b*3+2], d = (x - body.PB[b*3]) * bx + (y - body.PB[b*3+1]) * by + (z - body.PB[b*3+2]) * bz;
+      if (d >= floor) continue;
+      const inward = Math.max(0, -(D[i*3]*bx + D[i*3+1]*by + D[i*3+2]*bz)), c = Math.min(inward, floor - d) * (1 - Is[i] / Ws[i]);
+      D[i*3] += bx * c; D[i*3+1] += by * c; D[i*3+2] += bz * c;
+    }
+    // small separate pieces (buckles, studs, loops) take their average move and stay rigid
+    { const par = new Int32Array(m).map((_, i) => i), f = q => { while (par[q] !== q) q = par[q] = par[par[q]]; return q; }, tr = gw.w.tris;
+      for (let q = 0; q < tr.length; q += 3) { const a = f(tr[q]), b = f(tr[q+1]), c = f(tr[q+2]); par[b] = a; par[f(c)] = a; }
+      const cnt = new Map(); for (let i = 0; i < m; i++) { const r = f(i); cnt.set(r, (cnt.get(r) || 0) + 1); }
+      const big = Math.max(...cnt.values()), acc = new Map();
+      for (let i = 0; i < m; i++) { const r = f(i); if (cnt.get(r) >= Math.max(40, big * 0.05)) continue; const a = acc.get(r) || [0, 0, 0]; a[0] += D[i*3]; a[1] += D[i*3+1]; a[2] += D[i*3+2]; acc.set(r, a); }
+      for (let i = 0; i < m; i++) { const a = acc.get(f(i)); if (!a) continue; const c = cnt.get(f(i)); D[i*3] = a[0] / c; D[i*3+1] = a[1] / c; D[i*3+2] = a[2] / c; } }
+    // shading: how the normals change, from the welded surface before and after
+    const X2 = X.slice(); for (let q = 0; q < X2.length; q++) X2[q] += D[q];
+    const N2 = wrkNormals(X2, gw.w.tris, m);
+    // back to bind space, per original vertex
+    const pa = t.geometry.attributes.position, out = new Float32Array(pa.array.length), on = new Float32Array(pa.array.length), A = gw.Ai, map = gw.w.map;
+    for (let j = 0; j < map.length; j++) { const i = map[j], o = i * 9;
+      const x = D[i*3], y = D[i*3+1], z = D[i*3+2], ax = N2[i*3] - N[i*3], ay = N2[i*3+1] - N[i*3+1], az = N2[i*3+2] - N[i*3+2];
+      out[j*3] = A[o]*x + A[o+3]*y + A[o+6]*z; out[j*3+1] = A[o+1]*x + A[o+4]*y + A[o+7]*z; out[j*3+2] = A[o+2]*x + A[o+5]*y + A[o+8]*z;
+      on[j*3] = A[o]*ax + A[o+3]*ay + A[o+6]*az; on[j*3+1] = A[o+1]*ax + A[o+4]*ay + A[o+7]*az; on[j*3+2] = A[o+2]*ax + A[o+5]*ay + A[o+8]*az; }
+    e.wrkD.push(out); e.wrkN.push(on);
+  });
+  restoreBones(snap);
+  deformFromProxy(e);
+}
+/* after every (re)fit, from captureFit */
+function wrkReapply(e) { e.wrkD = null; e.wrkN = null; if (e.wrk && e.wrk.lines && e.wrk.lines.length && wrkOn(e)) wrkCompute(e); }
+/* deformFromProxy hook: add the wrinkle layer to one target's positions and normals */
+function wrkAdd(e, k, pa, na) {
+  const d = e.wrkD && e.wrkD[k]; if (!d || d.length !== pa.array.length) return;
+  const a = pa.array; for (let i = 0; i < a.length; i++) a[i] += d[i];
+  const dn = e.wrkN && e.wrkN[k]; if (!na || !dn || dn.length !== na.array.length) return;
+  const n = na.array; for (let i = 0; i < n.length; i += 3) { const x = n[i] + dn[i], y = n[i+1] + dn[i+1], z = n[i+2] + dn[i+2], l = Math.hypot(x, y, z) || 1; n[i] = x / l; n[i+1] = y / l; n[i+2] = z / l; }
+}
+/* ---------- the drawing session (inside the sculpt session K) ---------- */
+function startWrinkles() {
+  const e = S.equipped.get(S.selected); if (!wrkOn(e) || !SETTINGS.exp.wrinkles) return;
+  startSculpt(); if (!K) return;
+  K.wrinkleMode = true; K.session.wrk = wrkClone(e.wrk); K.session.wrkD = e.wrkD; K.session.wrkN = e.wrkN;
+  wrkEnsure(e); K.wrkSet = K.wrkSet || 0; K.wrkUndo = []; K.wrkRedo = [];
+  wrkShow(); renderSculptBox();
+  status(`Wrinkle lines on ${e.def.name}. Draw on the cage; right click a line to remove it.`);
+}
+function wrkShow() {
+  wrkHide(); if (!K || !K.wrinkleMode) return;
+  const e = K.e, g = new T.Group(); g.name = 'wrinkle lines'; g.renderOrder = 25;
+  const cf = wrkCageFrame(e, K.mats), tmp = [0, 0, 0];
+  for (const l of e.wrk.lines) { const n = l.p.length / 3, P = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { cf.toWorld(l.p[i*3], l.p[i*3+1], l.p[i*3+2], tmp); P.set(tmp, i * 3); }
+    g.add(wrkLineObj(P, l.set)); }
+  K.wrkGroup = g; scene.add(g);
+}
+function wrkLineObj(P, set) {
+  const n = P.length / 3, pts = []; for (let i = 0; i < n; i++) pts.push(new T.Vector3(P[i*3], P[i*3+1], P[i*3+2]));
+  if (pts.length === 1) pts.push(pts[0].clone().addScalar(1e-4));
+  const geo = new T.TubeGeometry(new T.CatmullRomCurve3(pts, false, 'centripetal'), Math.max(2, n * 2), 0.0022, 6, false);
+  const ln = new T.Mesh(geo, new T.MeshBasicMaterial({ color: WRK_COL[set] || WRK_COL[0], depthTest: false, transparent: true, opacity: 0.95 })); ln.renderOrder = 25; ln.frustumCulled = false; return ln;
+}
+function wrkHide() { if (K && K.wrkGroup) { K.wrkGroup.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); K.wrkGroup.removeFromParent(); K.wrkGroup = null; } }
+function wrkPush() { K.wrkUndo.push(wrkClone(K.e.wrk)); if (K.wrkUndo.length > 40) K.wrkUndo.shift(); K.wrkRedo = []; }
+function wrkDown(h, erase) {
+  const e = K.e;
+  if (erase) {   // remove the line nearest to the click (within a few cm)
+    const cf = wrkCageFrame(e, K.mats), tmp = [0, 0, 0]; let best = -1, bd = Infinity;
+    e.wrk.lines.forEach((l, li) => { for (let i = 0; i < l.p.length; i += 3) { cf.toWorld(l.p[i], l.p[i+1], l.p[i+2], tmp); const d = Math.hypot(tmp[0] - h.point.x, tmp[1] - h.point.y, tmp[2] - h.point.z); if (d < bd) { bd = d; best = li; } } });
+    const set = e.wrk.sets[best >= 0 ? e.wrk.lines[best].set : 0];
+    if (best >= 0 && bd < Math.max(0.025, set.width / 100 * 1.5)) { wrkPush(); e.wrk.lines.splice(best, 1); wrkShow(); wrkCompute(e); renderSculptBox(); status('Removed a wrinkle line'); }
+    return;
+  }
+  K.wrkDraw = { pts: [h.point.clone()], obj: null };
+}
+function wrkMove(h) {
+  const dr = K.wrkDraw; if (!dr || !h) return;
+  const last = dr.pts[dr.pts.length - 1]; if (h.point.distanceTo(last) < 0.006) return;
+  dr.pts.push(h.point.clone());
+  const P = new Float32Array(dr.pts.length * 3); dr.pts.forEach((p, i) => P.set([p.x, p.y, p.z], i * 3));
+  if (dr.obj) { dr.obj.geometry.dispose(); dr.obj.material.dispose(); dr.obj.removeFromParent(); }
+  dr.obj = wrkLineObj(P, K.wrkSet); (K.wrkGroup || scene).add(dr.obj);
+}
+function wrkUp() {
+  const dr = K.wrkDraw; K.wrkDraw = null; if (!dr) return;
+  if (dr.obj) { dr.obj.geometry.dispose(); dr.obj.material.dispose(); dr.obj.removeFromParent(); }
+  let len = 0; for (let i = 1; i < dr.pts.length; i++) len += dr.pts[i].distanceTo(dr.pts[i-1]);
+  if (dr.pts.length < 2 || len < 0.015) { status('Draw a longer line (at least 1.5 cm).'); return; }
+  const e = K.e, cf = wrkCageFrame(e, K.mats), tmp = [0, 0, 0], p = [];
+  for (const q of dr.pts) { cf.toBind(q.x, q.y, q.z, tmp); p.push(+tmp[0].toFixed(5), +tmp[1].toFixed(5), +tmp[2].toFixed(5)); }
+  wrkPush(); e.wrk.lines.push({ set: K.wrkSet, p });
+  wrkShow(); wrkCompute(e); renderSculptBox();
+  status(`Wrinkle line added to set ${K.wrkSet + 1} (${(len * 100).toFixed(0)} cm)`);
+}
+function wrkUndoStep(redo) {
+  const from = redo ? K.wrkRedo : K.wrkUndo, to = redo ? K.wrkUndo : K.wrkRedo;
+  if (!from.length) { toast(redo ? 'Nothing to redo.' : 'Nothing to undo.'); return; }
+  to.push(wrkClone(K.e.wrk)); K.e.wrk = from.pop(); wrkShow(); wrkCompute(K.e); renderSculptBox(); status(redo ? 'Redid wrinkle change' : 'Undid wrinkle change');
+}
+function wrinklePanelHTML(e, nm) {
+  const W = wrkEnsure(e), a = K.wrkSet || 0, s = W.sets[a], cnt = i => W.lines.filter(l => l.set === i).length;
+  return `<div class="mode-bar"><span>Wrinkle lines</span><b>${nm}</b><span class="exp-tag">Experimental</span></div>
+    <p class="note">${WRK_TIPS.draw}</p>
+    <div class="row-l"><span class="lbl">Set</span><div class="mb-seg" role="group" aria-label="Wrinkle set">${[0, 1, 2].map(i => `<button type="button" data-wset="${i}" aria-pressed="${i === a}"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${WRK_COL[i]};margin-right:6px"></i>${i + 1}<span style="opacity:.6;margin-left:4px">${cnt(i)}</span></button>`).join('')}</div></div>
+    <div class="sliders">
+      ${pSlider('wPinch', 'Pinch', WRK_TIPS.pinch, -15, 15, 0.5, s.pinch, `${s.pinch > 0 ? '+' : ''}${s.pinch} mm`, 'data-wk="pinch"')}
+      ${pSlider('wWidth', 'Width', WRK_TIPS.width, 0.4, 8, 0.1, s.width, `${s.width.toFixed(1)} cm`, 'data-wk="width"')}
+      ${pSlider('wInteg', 'Integrity', WRK_TIPS.integ, 0, 100, 1, s.integ, `${Math.round(s.integ)}%`, 'data-wk="integ"')}
+    </div>
+    <div class="pg-btns">
+      ${pBtn('sUndo', 'Undo', P_IC.undo)}${pBtn('wClearSet', 'Clear set', P_IC.reset, WRK_TIPS.clearSet, !cnt(a))}${pBtn('wClearAll', 'Clear all', P_IC.reset, WRK_TIPS.clearAll, !W.lines.length)}
+    </div>
+    <div class="done-row"><button class="btn" type="button" id="sCancel">Cancel</button><button class="btn primary" type="button" id="sDone">Done</button></div>`;
+}
+const WK_FMT = { pinch: v => `${v > 0 ? '+' : ''}${v} mm`, width: v => `${(+v).toFixed(1)} cm`, integ: v => `${Math.round(v)}%` };
+let wrkLive = 0;
+$('#sculptBox').addEventListener('click', ev => {
+  const t = ev.target.closest('button'); if (!t) return;
+  if (t.id === 'gWrinkle') { startWrinkles(); return; }
+  if (!K || !K.wrinkleMode) return;
+  if (t.dataset.wset !== undefined) { K.wrkSet = +t.dataset.wset; renderSculptBox(); return; }
+  if (t.id === 'wClearSet' || t.id === 'wClearAll') { const e = K.e; wrkPush(); e.wrk.lines = t.id === 'wClearAll' ? [] : e.wrk.lines.filter(l => l.set !== K.wrkSet); wrkShow(); wrkCompute(e); renderSculptBox(); status(t.id === 'wClearAll' ? 'Removed all wrinkle lines' : `Cleared set ${K.wrkSet + 1}`); }
+});
+$('#sculptBox').addEventListener('input', ev => {
+  const k = ev.target.dataset.wk; if (!k || !K || !K.wrinkleMode) return;
+  const v = +ev.target.value, o = $('#bo-' + ev.target.id.slice(3)); if (o) o.textContent = WK_FMT[k](v);
+  K.e.wrk.sets[K.wrkSet][k] = v; cancelAnimationFrame(wrkLive); wrkLive = requestAnimationFrame(() => wrkCompute(K.e));
+});
+$('#sculptBox').addEventListener('change', ev => {
+  const k = ev.target.dataset.wk; if (!k || !K || !K.wrinkleMode) return;
+  cancelAnimationFrame(wrkLive); wrkCompute(K.e);
+});
+/* ---------- Run simulation in the viewport (toolbar button, with Cloth dynamics on) ----------
+   Every garment with a painted cloth mask is simulated live in the normal view, while poses and clips play:
+   - each frame the fitted garment (its cage, or the garment itself without one) is skinned to the current pose;
+     unpainted points simply follow it, painted points are simulated on top, at most Max distance x mask away from it;
+   - the body is taken in the current pose too, so the fabric collides with the moving body;
+   - the result is written back to bind space, so the normal skinning draws it, and the garment follows its cage.
+   Same fabric, forces and limits as the Play preview in Cloth dynamics (e.cloth.p). Turning it off, or opening any
+   editing mode, puts every garment back to its fitted shape. Nothing is saved: it is a preview. */
+let VS = null;
+const VS_IC = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5c2.2 0 2.2 1.6 4.4 1.6S10.6 4.5 12.8 4.5 15 6.1 16 6.1"/><path d="M4.5 6v6.2c0 1.8 1.2 3.3 3 3.8"/><path d="M15.5 7.4v4.8"/><path d="M10.5 10.5v6l4.5-3z" fill="currentColor" stroke="none"/></svg>';
+function vsSync() {
+  const el = $('#vtSim'); if (!el) return;
+  el.hidden = !SETTINGS.exp.clothSim;
+  const b = $('#vtSimBtn'); b.classList.toggle('on', !!VS); b.setAttribute('aria-pressed', String(!!VS));
+  b.title = VS ? 'Stop the cloth simulation' : 'Run the cloth simulation in the viewport, with the current pose or clip';
+}
+/* skinned world positions (and inverse skin) of a welded target from given bind positions */
+function vsSkin(t, base, w, mats, out) {
+  const geo = t.geometry, si = geo.attributes.skinIndex, sw = geo.attributes.skinWeight, m = w.m, W = out.W, Ai = out.Ai, A = new T.Matrix4(), ae = A.elements, M3 = new T.Matrix3();
+  t.updateMatrixWorld(true);
+  for (let i = 0; i < m; i++) {
+    const j = w.rep[i], x = base[j*3], y = base[j*3+1], z = base[j*3+2];
+    if (mats && si) { ae.fill(0); for (let k = 0; k < 4; k++) { const wt = comp(sw, j, k); if (!wt) continue; const e = mats[comp(si, j, k)]; for (let q = 0; q < 16; q++) ae[q] += wt * e[q]; } }
+    else A.copy(t.matrixWorld);
+    W[i*3] = ae[0]*x + ae[4]*y + ae[8]*z + ae[12]; W[i*3+1] = ae[1]*x + ae[5]*y + ae[9]*z + ae[13]; W[i*3+2] = ae[2]*x + ae[6]*y + ae[10]*z + ae[14];
+    M3.setFromMatrix4(A).invert(); Ai.set(M3.elements, i * 9);
+  }
+}
+function vsStart() {
+  if (VS) return;
+  if (S.fitting || S.sculpting || S.busy || !S.B) { toast('Finish the current edit first.'); return; }
+  const list = [...S.equipped.values()].filter(e => !isAcc(e) && hasClothMask(e) && editTargetsOf(e).length);
+  if (!list.length) { toast('No garment has a cloth mask yet. Open Cloth dynamics on a garment and paint where the fabric may move.'); return; }
+  const mats = currentMats(), body0 = posedBody();
+  const gs = [];
+  for (const e of list) {
+    const Wt = clothWeights(e), ts = editTargetsOf(e), P = clothOf(e).p;
+    const parts = ts.map((t, k) => {
+      const w = weldOf(t.geometry), m = w.m, wk = Wt[k], base = t.geometry.attributes.position.array.slice();
+      if (!wk || wk.length !== m || !wk.some(x => x > 0.001)) return null;
+      const sk = { W: new Float32Array(m * 3), Ai: new Float32Array(m * 9) }; vsSkin(t, base, w, mats, sk);
+      const R = sk.W.slice(), st = w.start, nb = w.nbr, im = new Float32Array(m), free = [], E = [], Bd = [], seen = new Set();
+      for (let i = 0; i < m; i++) if (wk[i] > 0.001) { im[i] = 1; free.push(i); }
+      const isNb = (i, j) => { for (let s = st[i]; s < st[i+1]; s++) if (nb[s] === j) return true; return false; };
+      for (let i = 0; i < m; i++) for (let q = st[i]; q < st[i+1]; q++) { const j = nb[q]; if (j > i && (im[i] || im[j])) E.push(i, j);
+        for (let r = st[j]; r < st[j+1]; r++) { const c = nb[r]; if (c <= i || !(im[i] || im[c]) || isNb(i, c)) continue; const key = i * m + c; if (seen.has(key)) continue; seen.add(key); Bd.push(i, c); } }
+      const len = (C, L) => { for (let q = 0, e2 = 0; q < C.length; q += 2, e2++) { const a = C[q] * 3, b = C[q+1] * 3; L[e2] = Math.hypot(R[a] - R[b], R[a+1] - R[b+1], R[a+2] - R[b+2]); } return L; };
+      // the distance every painted point keeps from the skin (its fitted distance, or the thickness if that is less)
+      const d0 = new Float32Array(m).fill(NaN), hb = buildHash(body0.PB, S.B.n, 0.025);
+      for (const i of free) { const b = hb.nearest(R[i*3], R[i*3+1], R[i*3+2]); if (b >= 0) d0[i] = (R[i*3] - body0.PB[b*3]) * body0.NB[b*3] + (R[i*3+1] - body0.PB[b*3+1]) * body0.NB[b*3+1] + (R[i*3+2] - body0.PB[b*3+2]) * body0.NB[b*3+2]; }
+      const Ei = Int32Array.from(E), Bi = Int32Array.from(Bd);
+      return { t, k, w, m, wk, base, sk, R, X: R.slice(), Xp: R.slice(), im, free: Int32Array.from(free), E: Ei, EL: len(Ei, new Float32Array(Ei.length / 2)), B: Bi, BL: len(Bi, new Float32Array(Bi.length / 2)), d0, N: new Float32Array(m * 3), out: base.slice() };
+    }).filter(Boolean);
+    if (parts.length) gs.push({ e, P, parts, cageExtra: e.proxy ? e.proxy.size * 0.15 : 0 });
+  }
+  if (!gs.length) { toast('No painted cloth area to simulate.'); return; }
+  VS = { gs, t: 0, acc: 0, ms: 0 };
+  vsSync(); status(`Simulating ${gs.map(g => g.e.def.name).join(', ')} in the viewport. Play a pose or clip to see it move.`);
+}
+function vsStop(quiet) {
+  if (!VS) return;
+  for (const g of VS.gs) { for (const s of g.parts) { const pa = s.t.geometry.attributes.position; if (pa.array.length === s.base.length) { pa.array.set(s.base); pa.needsUpdate = true; } }
+    if (g.e.proxy) deformFromProxy(g.e); else editTargetsOf(g.e).forEach(t => t.geometry.computeVertexNormals()); }
+  VS = null; vsSync(); if (!quiet) status('Simulation stopped. Garments are back to their fitted shape.');
+}
+/* one frame, from the render loop after the pose or clip has moved the skeleton */
+function vsFrame(dt) {
+  if (!VS) return;
+  if (S.fitting || S.sculpting || S.measuring || S.exporting || S.accMode || S.zEditing || S.busy) { vsStop(true); return; }
+  const t0 = performance.now(), mats = currentMats(), body = posedBody(), bh = buildHash(body.PB, S.B.n, 0.025);
+  const steps = Math.max(1, Math.min(4, Math.round(Math.min(dt, 1 / 20) * 120))), h = Math.min(dt, 1 / 20) / steps;   // ~120 Hz substeps
+  VS.t += dt;
+  for (const g of VS.gs) {
+    const P = g.P, its = Math.max(1, Math.round(P.iters)), gdir = clNorm(P.gDir), wdir = clNorm(P.wDir), turb = P.turb / 100;
+    const gr = 9.81 * P.gravity / 100, ks = 0.05 + 0.95 * (P.stretch / 100) ** 1.5, kb = 0.9 * (P.bend / 100) ** 2;
+    const damp = Math.exp(-(0.3 + P.damping / 100 * 8) * h), mass = 0.25 + P.weight / 100 * 2.75, cd = P.drag / 100 * 3 / mass;
+    const fr = P.friction / 100, floor = P.thick / 1000 + g.cageExtra, maxD = P.maxDist / 100;
+    for (const s of g.parts) {
+      vsSkin(s.t, s.base, s.w, mats, s.sk);   // the fitted shape in this frame's pose
+      const { X, Xp, im, free, wk, d0, N } = s, R = s.sk.W;
+      for (let i = 0; i < s.m; i++) if (!im[i]) { X[i*3] = R[i*3]; X[i*3+1] = R[i*3+1]; X[i*3+2] = R[i*3+2]; Xp[i*3] = X[i*3]; Xp[i*3+1] = X[i*3+1]; Xp[i*3+2] = X[i*3+2]; }
+      clNormals({ X, N, p: { wd: { w: s.w } } });
+      for (let n = 0; n < steps; n++) {
+        for (let f = 0; f < free.length; f++) { const i = free[f], q = i * 3;
+          const vx = (X[q] - Xp[q]) * damp, vy = (X[q+1] - Xp[q+1]) * damp, vz = (X[q+2] - Xp[q+2]) * damp;
+          Xp[q] = X[q]; Xp[q+1] = X[q+1]; Xp[q+2] = X[q+2];
+          let ax = gdir[0] * gr, ay = gdir[1] * gr, az = gdir[2] * gr;
+          if (cd > 0) { const gust = turb ? Math.sin(VS.t * 2.1 + X[q] * 3 + X[q+1] * 2) * 0.6 + Math.sin(VS.t * 3.7 - X[q+2] * 4 + X[q+1] * 3) * 0.4 : 0;
+            const ws = Math.max(0, P.wind * (1 + turb * gust)), rx = wdir[0] * ws - vx / h, ry = wdir[1] * ws - vy / h, rz = wdir[2] * ws - vz / h;
+            const nx = N[q], ny = N[q+1], nz = N[q+2], rn = rx * nx + ry * ny + rz * nz;
+            ax += cd * (rn * nx * 0.9 + rx * 0.1); ay += cd * (rn * ny * 0.9 + ry * 0.1); az += cd * (rn * nz * 0.9 + rz * 0.1); }
+          X[q] += vx + ax * h * h; X[q+1] += vy + ay * h * h; X[q+2] += vz + az * h * h; }
+        for (let it = 0; it < its; it++) { clSolve(X, im, s.E, s.EL, ks); if (kb > 0.001) clSolve(X, im, s.B, s.BL, kb); }
+        for (let f = 0; f < free.length; f++) { const i = free[f], q = i * 3;
+          const lim = wk[i] * maxD, dx = X[q] - R[q], dy = X[q+1] - R[q+1], dz = X[q+2] - R[q+2], dl = Math.hypot(dx, dy, dz);
+          if (dl > lim) { const k2 = lim / dl; X[q] = R[q] + dx * k2; X[q+1] = R[q+1] + dy * k2; X[q+2] = R[q+2] + dz * k2; }
+          if (Number.isNaN(d0[i])) continue;
+          const b = bh.nearest(X[q], X[q+1], X[q+2]); if (b < 0) continue;
+          const bx = body.NB[b*3], by = body.NB[b*3+1], bz = body.NB[b*3+2], d = (X[q] - body.PB[b*3]) * bx + (X[q+1] - body.PB[b*3+1]) * by + (X[q+2] - body.PB[b*3+2]) * bz;
+          const fl = Math.min(d0[i], floor); if (d >= fl) continue;
+          const push = fl - d; X[q] += bx * push; X[q+1] += by * push; X[q+2] += bz * push;
+          if (fr > 0) { const ux = X[q] - Xp[q], uy = X[q+1] - Xp[q+1], uz = X[q+2] - Xp[q+2], un = ux * bx + uy * by + uz * bz;
+            Xp[q] += (ux - bx * un) * fr; Xp[q+1] += (uy - by * un) * fr; Xp[q+2] += (uz - bz * un) * fr; } }
+      }
+      // back to bind space: the fitted bind position plus the simulated offset, through the inverse skin
+      const out = s.out, base = s.base, map = s.w.map, A = s.sk.Ai;
+      for (let j = 0; j < map.length; j++) { const i = map[j]; if (!im[i]) { out[j*3] = base[j*3]; out[j*3+1] = base[j*3+1]; out[j*3+2] = base[j*3+2]; continue; }
+        const o = i * 9, dx = X[i*3] - R[i*3], dy = X[i*3+1] - R[i*3+1], dz = X[i*3+2] - R[i*3+2];
+        out[j*3] = base[j*3] + A[o]*dx + A[o+3]*dy + A[o+6]*dz; out[j*3+1] = base[j*3+1] + A[o+1]*dx + A[o+4]*dy + A[o+7]*dz; out[j*3+2] = base[j*3+2] + A[o+2]*dx + A[o+5]*dy + A[o+8]*dz; }
+      const pa = s.t.geometry.attributes.position; pa.array.set(out); pa.needsUpdate = true;
+    }
+    if (g.e.proxy) deformFromProxy(g.e); else editTargetsOf(g.e).forEach(t => t.geometry.computeVertexNormals());
+  }
+  VS.ms = VS.ms * 0.9 + (performance.now() - t0) * 0.1;
+}
+$('#vtSimBtn').addEventListener('click', () => { if (VS) vsStop(); else vsStart(); });
+vsSync();
 /* ================= Cage builder: sort the parts, remesh the fabric =================
    1. All parts are welded into one surface and split into connected pieces.
    2. Each piece gets a role: shell (the fabric, gets a cage), overlay (pockets, collars, inner walls that sit on
@@ -5963,6 +6818,7 @@ function frameAt(P, N, tris, t, u, v, w, f) {
   f[3] = ex; f[4] = ey; f[5] = ez; f[6] = ny*ez - nz*ey; f[7] = nz*ex - nx*ez; f[8] = nx*ey - ny*ex; f[9] = nx; f[10] = ny; f[11] = nz;
 }
 function bindToProxy(Wp, m, seeds, P, N, topo, hash) {
+  if (rustCoreOn()) { const r = rcBindToProxy(Wp, m, seeds, P, N, topo, hash); if (r) return r; }   // Rust twin (core/src/binding.rs)
   const tri = new Int32Array(m), bary = new Float32Array(m * 3), off = new Float32Array(m * 3), f = new Float32Array(12);
   const cand = new Set();
   for (let i = 0; i < m; i++) {
@@ -5988,6 +6844,7 @@ function bindToProxy(Wp, m, seeds, P, N, topo, hash) {
 }
 /* evaluate a binding: welded positions (outW) and optionally per-original positions + normals */
 function evalBinding(P, N, topo, bd, outW, map, outPos, nf, outNrm) {
+  if (rustCoreOn() && rcEvalBinding(P, N, topo, bd, outW, map, outPos, nf, outNrm)) return;   // Rust twin (core/src/binding.rs)
   const f = new Float32Array(12), F9 = nf ? new Float32Array(bd.m * 9) : null;
   for (let i = 0; i < bd.m; i++) {
     frameAt(P, N, topo.tris, bd.tri[i], bd.bary[i*3], bd.bary[i*3+1], bd.bary[i*3+2], f);
@@ -6023,6 +6880,7 @@ function deformFromProxy(e) {
     const pa = t.geometry.attributes.position, na = t.geometry.attributes.normal;
     evalBinding(P, px.N, px.topo, bd, bd.tmpW || (bd.tmpW = new Float32Array(bd.m * 3)), bd.map, pa.array, bd.nf, na ? na.array : null);
     const dt = e.detail && e.detail[k]; if (dt && dt.length === pa.array.length) { const a = pa.array; for (let i = 0; i < a.length; i++) a[i] += dt[i]; }
+    if (e.wrkD) wrkAdd(e, k, pa, na);
     pa.needsUpdate = true; if (na) na.needsUpdate = true;
     t.geometry.computeBoundingSphere();
   });
@@ -6427,7 +7285,7 @@ function saveItem(entry) {
   const src = entry.custom || {};
   const rec = { id: entry.def.id, name: entry.def.name, tag: entry.def.tag, order: entry.def.order, fileName: entry.fileName, buf: entry.fileBuf,
     thumb: entry.def.thumb || null, place: src.place || entry.saved?.place, pose: src.pose || entry.saved?.pose, fit: src.fit || entry.saved?.fit, marks: src.marks || entry.saved?.marks || null,
-    sculpt: entry.sculptDelta || null, liq: entry.liq || null, cloth: entry.cloth || null, sculptAmt: entry.sculptAmt ?? null, pinW: entry.pinW || null, detail: entry.detail || null, maps: entry.maps || null, blend: entry.blend ?? null, blendW: entry.blendW || null, kind: entry.kind || null, acc: entry.acc || null, noRecv: !!entry.noRecv, noCast: !!entry.noCast, lforce: entry.lforce || null, glatt: entry.glatt && entry.glatt.length ? entry.glatt : null, cage: src.cageFile || entry.cageFile || null, added: entry.added || Date.now() };
+    sculpt: entry.sculptDelta || null, liq: entry.liq || null, easeAdj: entry.easeAmt || null, wrk: entry.wrk && entry.wrk.lines && entry.wrk.lines.length ? entry.wrk : null, cloth: entry.cloth || null, sculptAmt: entry.sculptAmt ?? null, pinW: entry.pinW || null, detail: entry.detail || null, maps: entry.maps || null, blend: entry.blend ?? null, blendW: entry.blendW || null, kind: entry.kind || null, acc: entry.acc || null, noRecv: !!entry.noRecv, noCast: !!entry.noCast, lforce: entry.lforce || null, glatt: entry.glatt && entry.glatt.length ? entry.glatt : null, cage: src.cageFile || entry.cageFile || null, added: entry.added || Date.now() };
   entry.added = rec.added;
   DB.putItem(rec);
 }
@@ -6441,7 +7299,7 @@ async function restoreLibrary() {
     if (!r || !r.buf || S.customLib.has(r.id)) continue;
     const tag = S.sections.some(s => s.id === r.tag) ? r.tag : 'unsorted';
     S.customLib.set(r.id, { def: { id: r.id, name: r.name, cat: 'Custom', slot: r.id, custom: true, tag, order: r.order ?? 0, thumb: r.thumb }, custom: null, mesh: null,
-      fileBuf: r.buf, fileName: r.fileName, saved: { place: r.place, pose: r.pose, fit: r.fit, marks: r.marks || null }, cageFile: r.cage || null, sculptDelta: r.sculpt || null, liq: r.liq || null, cloth: r.cloth || null, sculptAmt: r.sculptAmt ?? undefined, pinW: r.pinW || null, detail: r.detail || null, maps: r.maps || null, blend: r.blend ?? undefined, blendW: r.blendW || null, kind: r.kind || undefined, acc: r.acc || null, noRecv: !!r.noRecv, noCast: !!r.noCast, lforce: r.lforce || null, glatt: r.glatt || null, added: r.added });
+      fileBuf: r.buf, fileName: r.fileName, saved: { place: r.place, pose: r.pose, fit: r.fit, marks: r.marks || null }, cageFile: r.cage || null, sculptDelta: r.sculpt || null, liq: r.liq || null, easeAmt: r.easeAdj || 0, wrk: r.wrk || null, cloth: r.cloth || null, sculptAmt: r.sculptAmt ?? undefined, pinW: r.pinW || null, detail: r.detail || null, maps: r.maps || null, blend: r.blend ?? undefined, blendW: r.blendW || null, kind: r.kind || undefined, acc: r.acc || null, noRecv: !!r.noRecv, noCast: !!r.noCast, lforce: r.lforce || null, glatt: r.glatt || null, added: r.added });
   }
   DB.putMeta('uiVersion', 7); saveSections();
   renderLibrary();
@@ -8961,7 +9819,7 @@ $('#sculptBox').addEventListener('input', ev => {
    - FBX through a small binary FBX 7.4 writer (geometry, materials, embedded textures, skeleton, skin, bind pose)
    Vertices are welded so faces stay connected, and UVs are converted to each format's convention
    (glTF: origin top-left, FBX / OBJ: origin bottom-left). */
-const EXPORT_DEF = { fmt: 'glb', content: 'dressed', scope: 'all', rig: 'rigged', pose: 'rest', maps: true, cage: false, anims: true, flipUV: false, cutZones: false, clothMask: true, clothCh: 'rgb' };
+const EXPORT_DEF = { fmt: 'glb', content: 'dressed', scope: 'all', rig: 'rigged', pose: 'rest', maps: true, cage: false, anims: true, flipUV: false, cutZones: false, clothMask: true, clothCh: 'rgb', units: 'cm', upAxis: 'y' };
 S.exportOpts = { ...EXPORT_DEF };
 const EXPORT_POSES = [['rest', 'Bind'], ['apose', 'A pose'], ['tpose', 'T pose']];
 const extOfName = n => (String(n || '').split('.').pop() || '').toLowerCase();
@@ -9214,7 +10072,10 @@ const FBXW = (() => {
 const fbxName = (name, cls) => { const a = enc8(String(name).replace(/[\x00\x01]/g, '')), b = enc8(cls); const o = new Uint8Array(a.length + 2 + b.length); o.set(a); o[a.length] = 0; o[a.length + 1] = 1; o.set(b, a.length + 2); return o; };
 const enc8 = s => new TextEncoder().encode(s);
 async function writeFBX(X, o) {
-  const { P, node } = FBXW, CM = 100;   // the scene is in metres; FBX is written in centimetres (UnitScaleFactor 1)
+  // the scene is in metres. FBX is written in centimetres (UnitScaleFactor 1) unless o.units is 'm' (UnitScaleFactor 100),
+  // Y up unless o.upAxis is 'z' (everything turned +90 degrees about X, so +Y becomes +Z and the front faces -Y)
+  const { P, node } = FBXW, CM = o.units === 'm' ? 1 : 100, ZUP = o.upAxis === 'z', USF = 100 / CM;
+  const RZ = new T.Matrix4().makeRotationX(Math.PI / 2);
   let nid = 1000000;
   const id = () => ++nid;
   const p70 = list => node('Properties70', [], list.map(a => node('P', a)));
@@ -9223,7 +10084,7 @@ async function writeFBX(X, o) {
   const objects = [], conns = [], conn = (a, b, prop) => conns.push(node('C', prop ? [pS('OP'), pL(a), pL(b), pS(prop)] : [pS('OO'), pL(a), pL(b)]));
   const counts = {}; const count = k => (counts[k] = (counts[k] || 0) + 1);
   const toArr = m => Array.from(m.elements);
-  const cmMat = m => { const c = m.clone(); c.elements[12] *= CM; c.elements[13] *= CM; c.elements[14] *= CM; return c; };
+  const cmMat = m => { const c = ZUP ? RZ.clone().multiply(m) : m.clone(); c.elements[12] *= CM; c.elements[13] *= CM; c.elements[14] *= CM; return c; };
   const trs = M => { const t = new T.Vector3(), q = new T.Quaternion(), s = new T.Vector3(); M.decompose(t, q, s); const e = new T.Euler().setFromQuaternion(q, 'ZYX'); return { t, r: [e.x, e.y, e.z].map(T.MathUtils.radToDeg), s }; };
   const modelNode = (mid, name, type, L, extra) => { const k = trs(L); count('Model');
     return node('Model', [pL(mid), P('S', fbxName(name, 'Model')), pS(type)], [node('Version', [pI(232)]),
@@ -9271,8 +10132,12 @@ async function writeFBX(X, o) {
   for (const m of X.meshes) {
     const mid = id(), gid = id(); const tris = m.index.length / 3;
     const pvi = new Int32Array(m.index.length), nrm = new Float64Array(m.index.length * 3);
-    for (let t = 0; t < tris; t++) for (let c = 0; c < 3; c++) { const k = t * 3 + c, cp = m.cornerCp[k]; pvi[k] = c === 2 ? -cp - 1 : cp; const nn = m.cornerN[k]; nrm[k*3] = nn[0]; nrm[k*3+1] = nn[1]; nrm[k*3+2] = nn[2]; }
-    const verts = new Float64Array(m.cp.length); for (let i = 0; i < m.cp.length; i++) verts[i] = m.cp[i] * CM;
+    const turn = ZUP && !(m.boneParent >= 0 && X.rigged);   // meshes carried by a joint are in the joint's frame, which is turned already
+    for (let t = 0; t < tris; t++) for (let c = 0; c < 3; c++) { const k = t * 3 + c, cp = m.cornerCp[k]; pvi[k] = c === 2 ? -cp - 1 : cp; const nn = m.cornerN[k];
+      if (turn) { nrm[k*3] = nn[0]; nrm[k*3+1] = -nn[2]; nrm[k*3+2] = nn[1]; } else { nrm[k*3] = nn[0]; nrm[k*3+1] = nn[1]; nrm[k*3+2] = nn[2]; } }
+    const verts = new Float64Array(m.cp.length);
+    if (turn) for (let i = 0; i < m.cp.length; i += 3) { verts[i] = m.cp[i] * CM; verts[i+1] = -m.cp[i+2] * CM; verts[i+2] = m.cp[i+1] * CM; }
+    else for (let i = 0; i < m.cp.length; i++) verts[i] = m.cp[i] * CM;
     const layer = [node('Version', [pI(100)]), node('LayerElement', [], [node('Type', [pS('LayerElementNormal')]), node('TypedIndex', [pI(0)])])];
     const geoKids = [p70([]), node('GeometryVersion', [pI(124)]), node('Vertices', [P('d', verts)]), node('PolygonVertexIndex', [P('i', pvi)]),
       node('LayerElementNormal', [pI(0)], [node('Version', [pI(101)]), node('Name', [pS('')]), node('MappingInformationType', [pS('ByPolygonVertex')]), node('ReferenceInformationType', [pS('Direct')]), node('Normals', [P('d', nrm)])])];
@@ -9332,11 +10197,11 @@ async function writeFBX(X, o) {
     node('SceneInfo', [P('S', fbxName('GlobalInfo', 'SceneInfo')), pS('UserData')], [node('Type', [pS('UserData')]), node('Version', [pI(100)]),
       node('MetaData', [], [node('Version', [pI(100)]), node('Title', [pS('')]), node('Subject', [pS('')]), node('Author', [pS('')]), node('Keywords', [pS('')]), node('Revision', [pS('')]), node('Comment', [pS('')])])])]);
   const gs = node('GlobalSettings', [], [node('Version', [pI(1000)]), p70([
-    [pS('UpAxis'), pS('int'), pS('Integer'), pS(''), pI(1)], [pS('UpAxisSign'), pS('int'), pS('Integer'), pS(''), pI(1)],
-    [pS('FrontAxis'), pS('int'), pS('Integer'), pS(''), pI(2)], [pS('FrontAxisSign'), pS('int'), pS('Integer'), pS(''), pI(1)],
+    [pS('UpAxis'), pS('int'), pS('Integer'), pS(''), pI(ZUP ? 2 : 1)], [pS('UpAxisSign'), pS('int'), pS('Integer'), pS(''), pI(1)],
+    [pS('FrontAxis'), pS('int'), pS('Integer'), pS(''), pI(ZUP ? 1 : 2)], [pS('FrontAxisSign'), pS('int'), pS('Integer'), pS(''), pI(ZUP ? -1 : 1)],
     [pS('CoordAxis'), pS('int'), pS('Integer'), pS(''), pI(0)], [pS('CoordAxisSign'), pS('int'), pS('Integer'), pS(''), pI(1)],
-    [pS('OriginalUpAxis'), pS('int'), pS('Integer'), pS(''), pI(1)], [pS('OriginalUpAxisSign'), pS('int'), pS('Integer'), pS(''), pI(1)],
-    [pS('UnitScaleFactor'), pS('double'), pS('Number'), pS(''), pD(1)], [pS('OriginalUnitScaleFactor'), pS('double'), pS('Number'), pS(''), pD(1)],
+    [pS('OriginalUpAxis'), pS('int'), pS('Integer'), pS(''), pI(ZUP ? 2 : 1)], [pS('OriginalUpAxisSign'), pS('int'), pS('Integer'), pS(''), pI(1)],
+    [pS('UnitScaleFactor'), pS('double'), pS('Number'), pS(''), pD(USF)], [pS('OriginalUnitScaleFactor'), pS('double'), pS('Number'), pS(''), pD(USF)],
     [pS('AmbientColor'), pS('ColorRGB'), pS('Color'), pS(''), pD(0), pD(0), pD(0)], [pS('DefaultCamera'), pS('KString'), pS(''), pS(''), pS('Producer Perspective')],
     [pS('TimeMode'), pS('enum'), pS(''), pS(''), pI(11)], [pS('TimeSpanStart'), pS('KTime'), pS('Time'), pS(''), pL(0)], [pS('TimeSpanStop'), pS('KTime'), pS('Time'), pS(''), pL(46186158000)],
     [pS('CustomFrameRate'), pS('double'), pS('Number'), pS(''), pD(24)]])]);
@@ -9401,14 +10266,18 @@ function exportBaseName(o) {
   if (o.content === 'garments') { const g = exportGarments(o); return g.length === 1 ? g[0].def.name.replace(/[^\w.-]+/g, '_') : av + '-garments'; }
   return av + (o.content === 'avatar' ? '' : '-dressed');
 }
+/* the export file in memory, for Export and for Send to. The caller resets zones and the view afterwards (zApplyIndex, applyView). */
+async function buildExportFile(o) {
+  zForExport(o); const X = collectExport(o);
+  const data = o.fmt === 'fbx' ? await writeFBX(X, o) : new Uint8Array(await writeGLB(X, o));
+  return { name: exportBaseName(o) + '.' + o.fmt, data, X };
+}
 async function runExport(o) {
   if (S.busy) return;
   const dl = await downloadsP;
   S.busy = true; status(`Packing .${o.fmt}`, true); await nextFrame();
   try {
-    zForExport(o); const X = collectExport(o);
-    const data = o.fmt === 'fbx' ? await writeFBX(X, o) : new Uint8Array(await writeGLB(X, o));
-    const name = exportBaseName(o) + '.' + o.fmt;
+    const { name, data, X } = await buildExportFile(o);
     if (dl) { const zip = fflate.zipSync({ [name]: data }, { level: 6 }); status('Ready to save'); await dl.save({ filename: name.replace(/\.\w+$/, '') + '.zip', data: zip }); }
     else browserSave(name, data, o.fmt === 'glb' ? 'model/gltf-binary' : 'application/octet-stream');
     status(`Exported ${name} · ${X.meshes.length} mesh${X.meshes.length === 1 ? '' : 'es'}${X.rigged ? ' · ' + X.bones.length + ' bones' : ''}`); toast(`Saved ${name}`);
@@ -9419,6 +10288,222 @@ async function runExport(o) {
   } finally { S.busy = false; S.exporting = false; zApplyIndex(); if (typeof applyView === 'function') applyView(); }
 }
 
+/* ================= Send to: Blender, Maya, Unreal Engine, Unity, Godot =================
+   Builds the same file as Export with each tool's own settings (Send settings), writes a small
+   <name>.fitt3d.json sidecar next to it, and hands both to the desktop app, which gets them into the tool:
+   Blender is started with an import script, Maya gets an import command on its command port,
+   Unreal Engine imports through its Python remote execution, Unity and Godot get the file in their project folder.
+   The desktop side lives in desktop/send-to-main.cjs and reaches this page as window.fitt3dNative.
+   Without it (browser, or a desktop build without the bridge) Send to saves the file instead. */
+const SEND_TARGETS = [
+  { id: 'blender', name: 'Blender', mono: 'Bl', fmt: 'glb', units: 'm', upAxis: 'z', extra: { program: '', emptyScene: true } },
+  { id: 'maya', name: 'Maya', mono: 'Ma', fmt: 'fbx', units: 'cm', upAxis: 'y', fbxOnly: true, extra: { port: 7001 } },
+  { id: 'unreal', name: 'Unreal Engine', mono: 'UE', fmt: 'fbx', units: 'cm', upAxis: 'z', extra: { dest: '/Game/Fitt3d', openAfter: true } },
+  { id: 'unity', name: 'Unity', mono: 'Un', fmt: 'fbx', units: 'm', upAxis: 'y', extra: { project: '', folder: 'Assets/Fitt3d' } },
+  { id: 'godot', name: 'Godot', mono: 'Gd', fmt: 'glb', units: 'm', upAxis: 'y', extra: { project: '', folder: 'fitt3d' } }
+];
+const SEND_EXPORT_KEYS = ['fmt', 'content', 'scope', 'rig', 'pose', 'units', 'upAxis', 'maps', 'anims', 'cage', 'cutZones', 'clothMask', 'clothCh', 'flipUV'];
+const NATIVE = (window.fitt3dNative && typeof window.fitt3dNative.send === 'function') ? window.fitt3dNative : null;
+const sendTarget = id => SEND_TARGETS.find(t => t.id === id);
+function sendDefaults(t) {
+  return { ...EXPORT_DEF, fmt: t.fmt, units: t.units, upAxis: t.upAxis, anims: false, tempDir: '', replace: true, ...t.extra };
+}
+/* per-tool settings and the last tool used, kept per browser like the other settings */
+const SEND = (() => {
+  let s = null; try { s = JSON.parse(localStorage.getItem('fitt3d.send') || 'null'); } catch (e) { /* private mode */ }
+  const d = { v: 1, last: '', t: {} };
+  if (s && typeof s === 'object') { d.last = sendTarget(s.last) ? s.last : ''; if (s.t && typeof s.t === 'object') d.t = s.t; }
+  return d;
+})();
+function saveSend() { if (WIPED) return; try { localStorage.setItem('fitt3d.send', JSON.stringify(SEND)); } catch (e) { /* ok */ } }
+function sendCfg(id) {
+  const t = sendTarget(id), c = { ...sendDefaults(t), ...(SEND.t[id] || {}) };
+  if (t.fbxOnly) c.fmt = 'fbx';
+  return c;
+}
+function sendExportOpts(c) {
+  const o = {}; SEND_EXPORT_KEYS.forEach(k => { o[k] = c[k]; });
+  if (!S.skeleton) o.rig = 'static';
+  if (o.scope === 'selected' && !(S.selected && S.equipped.has(S.selected))) o.scope = 'all';
+  if (o.fmt !== 'glb' || o.rig !== 'rigged') o.anims = false;
+  return o;
+}
+function sendNeedsSetup(t, c) {
+  if ((t.id === 'unity' || t.id === 'godot') && !String(c.project || '').trim()) return `Choose your ${t.name} project in Send settings first.`;
+  if (t.id === 'unreal' && !/^\/Game(\/|$)/.test(String(c.dest || ''))) return 'The Unreal import folder must start with /Game.';
+  return '';
+}
+function sendSidecar(t, o, name, X) {
+  const root = X.rigged ? X.bones.find(b => b.parent < 0) : null;
+  return {
+    fitt3d: APP_VERSION, sidecar: 1, target: t.id, file: name, format: o.fmt,
+    units: o.fmt === 'glb' ? 'm' : o.units, upAxis: o.fmt === 'glb' ? 'y' : o.upAxis,
+    content: o.content, garments: o.scope, pose: o.pose, avatar: S.fileName || null,
+    skeleton: X.rigged ? { rigged: true, bones: X.bones.length, root: root ? root.name : null } : { rigged: false },
+    meshes: X.meshes.map(m => ({ name: m.name, cage: !!m.cage, cloth: m.clothP || null })),
+    created: new Date().toISOString()
+  };
+}
+async function sendTo(id) {
+  const t = sendTarget(id); if (!t || !S.charRoot || S.busy) return;
+  const c = sendCfg(id), o = sendExportOpts(c);
+  if (!exportStats(o).meshes) { toast(`Nothing to send with the ${t.name} settings. Check Send settings.`); return; }
+  if (NATIVE) { const need = sendNeedsSetup(t, c); if (need) { toast(need); sendSettingsDialog(id); return; } }
+  const dl = NATIVE ? null : await downloadsP;
+  S.busy = true; status(`Sending to ${t.name}`, true); await nextFrame();
+  try {
+    const { name, data, X } = await buildExportFile(o);
+    if (NATIVE) {
+      const r = await NATIVE.send({ target: id, name, data, sidecar: sendSidecar(t, o, name, X),
+        cfg: { ...t.extra, ...Object.fromEntries(Object.keys(t.extra).map(k => [k, c[k]])), tempDir: c.tempDir, replace: c.replace, fmt: o.fmt, skeletal: X.rigged } });
+      if (r && r.ok) { SEND.last = id; saveSend(); status(`Sent ${name} to ${t.name}`); toast(r.message || `Sent ${name} to ${t.name}`); }
+      else { status('Send failed'); toast((r && r.message) || `Could not send to ${t.name}.`); if (r && r.code === 'setup') setTimeout(() => sendSettingsDialog(id), 0); }
+    } else {
+      if (dl) { await dl.save({ filename: name.replace(/\.\w+$/, '') + '.zip', data: fflate.zipSync({ [name]: data }, { level: 6 }) }); }
+      else browserSave(name, data, o.fmt === 'glb' ? 'model/gltf-binary' : 'application/octet-stream');
+      SEND.last = id; saveSend();
+      status(`Saved ${name} for ${t.name}`); toast(`Saved ${name} with the ${t.name} settings. Sending straight to ${t.name} needs the FITT3D desktop app.`);
+    }
+  } catch (err) {
+    const code = err && err.code;
+    status(code === 'declined' ? 'Save cancelled' : 'Send failed');
+    if (code !== 'declined') { console.error(err); toast(`Could not send to ${t.name}. ` + (err && err.message ? err.message : '')); }
+  } finally { S.busy = false; S.exporting = false; zApplyIndex(); if (typeof applyView === 'function') applyView(); }
+}
+
+/* ---------- Export arrow: quick Send to menu ---------- */
+const sendIc = t => `<span class="snd-ic snd-${t.id}" aria-hidden="true">${t.mono}</span>`;
+const SEND_GEAR = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="2.5"/><path d="M10 2.5v2M10 15.5v2M17.5 10h-2M4.5 10h-2M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4M15.3 15.3l-1.4-1.4M6.1 6.1 4.7 4.7"/></svg>';
+function closeSendMenu() { const m = $('#sendMenu'); if (m) m.remove(); const a = $('#exportArrow'); if (a) a.setAttribute('aria-expanded', 'false'); $('#exportSplit') && $('#exportSplit').classList.remove('open'); }
+function openSendMenu() {
+  if (typeof closeMenuBar === 'function') closeMenuBar();
+  closeSendMenu();
+  const a = $('#exportArrow'); if (!a) return;
+  const m = document.createElement('div'); m.className = 'mb-menu snd-menu'; m.id = 'sendMenu'; m.setAttribute('role', 'menu');
+  m.innerHTML = `<button type="button" class="mb-item" role="menuitem" data-snd="export">${MICONS.export}Export file…${kbFor('file.export')}</button><hr>
+    <div class="mb-head">Send to</div>
+    ${SEND_TARGETS.map(t => `<button type="button" class="mb-item" role="menuitem" data-snd="${t.id}">${sendIc(t)}${t.name}${SEND.last === t.id ? '<span class="snd-last">Last</span>' : ''}${kbFor('send.' + t.id)}</button>`).join('')}
+    <hr><button type="button" class="mb-item" role="menuitem" data-snd="settings">${SEND_GEAR}Send settings…</button>`;
+  document.body.appendChild(m);
+  const r = $('#exportSplit').getBoundingClientRect();
+  m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, r.right - m.offsetWidth)) + 'px'; m.style.top = (r.bottom + 6) + 'px';
+  a.setAttribute('aria-expanded', 'true'); $('#exportSplit').classList.add('open');
+  const first = m.querySelector('[data-snd]'); if (first) first.focus({ preventScroll: true });
+}
+$('#exportArrow').addEventListener('click', () => { if ($('#sendMenu')) closeSendMenu(); else openSendMenu(); });
+document.addEventListener('pointerdown', ev => { if ($('#sendMenu') && !ev.target.closest('#sendMenu') && !ev.target.closest('#exportArrow')) closeSendMenu(); }, true);
+document.addEventListener('keydown', ev => {
+  const m = $('#sendMenu'); if (!m) return;
+  if (ev.key === 'Escape') { ev.stopPropagation(); closeSendMenu(); $('#exportArrow').focus(); return; }
+  if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+    ev.preventDefault(); const it = [...m.querySelectorAll('[data-snd]')], i = it.indexOf(document.activeElement);
+    it[(i + (ev.key === 'ArrowDown' ? 1 : -1) + it.length) % it.length].focus();
+  }
+}, true);
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('#sendMenu [data-snd]'); if (!b) return;
+  const v = b.dataset.snd; closeSendMenu();
+  if (v === 'export') exportDialog(); else if (v === 'settings') sendSettingsDialog(); else sendTo(v);
+});
+
+/* ---------- Send settings window: the Export window, one tab per tool ---------- */
+function sendSettingsDialog(tab) {
+  const root = $('#modalRoot'), prev = document.activeElement;
+  const W = Object.fromEntries(SEND_TARGETS.map(t => [t.id, sendCfg(t.id)]));
+  let cur = sendTarget(tab) ? tab : (SEND.last || SEND_TARGETS[0].id), info = null;
+  const seg = (k, opts, dis) => `<div class="mb-seg ex-seg" role="group">${opts.map(([v, l, d]) => `<button type="button" data-sx="${k}" data-v="${v}" aria-pressed="${W[cur][k] === v}"${dis || d ? ' disabled' : ''}>${l}</button>`).join('')}</div>`;
+  const tog = (k, l, tip, dis) => `<label class="ex-tog${dis ? ' off' : ''}"><input type="checkbox" data-sxc="${k}"${W[cur][k] ? ' checked' : ''}${dis ? ' disabled' : ''}><span>${l}</span>${tip ? `<span class="tip" tabindex="0" role="button" data-tip="${esc(tip)}" aria-label="About ${l}">?</span>` : ''}</label>`;
+  const dd = (k, opts, dis) => `<select class="clip-sel ex-dd" data-sxs="${k}"${dis ? ' disabled' : ''}>${opts.map(([v, l, d]) => `<option value="${v}"${W[cur][k] === v ? ' selected' : ''}${d ? ' disabled' : ''}>${l}</option>`).join('')}</select>`;
+  const txt = (k, label, ph, browse) => `<span class="ex-l">${label}</span><div class="snd-path"><input class="snd-inp" type="text" data-sxt="${k}" value="${esc(W[cur][k] ?? '')}" placeholder="${esc(ph || '')}" aria-label="${label}" spellcheck="false">${browse && NATIVE ? `<button class="btn small" type="button" data-sxb="${k}" data-kind="${browse}">Browse…</button>` : ''}</div>`;
+  const draw = () => {
+    const t = sendTarget(cur), c = W[cur], noRig = !S.skeleton, sel = S.selected && S.equipped.has(S.selected), glb = c.fmt === 'glb';
+    const o = sendExportOpts(c);
+    $('#sxTabs').innerHTML = SEND_TARGETS.map(x => `<button type="button" role="tab" data-sxtab="${x.id}" aria-selected="${x.id === cur}">${x.name}</button>`).join('');
+    const where = {
+      blender: txt('program', 'Blender', info && info.blender ? 'Found: ' + info.blender : 'Path to blender.exe', 'program') + '',
+      maya: `<span class="ex-l">Command port</span><input class="snd-inp snd-num" type="number" min="1" max="65535" data-sxt="port" value="${esc(c.port)}" aria-label="Command port">`,
+      unreal: txt('dest', 'Import into', '/Game/Fitt3d'),
+      unity: txt('project', 'Unity project', 'Choose the project folder', 'folder') + txt('folder', 'Into folder', 'Assets/Fitt3d'),
+      godot: txt('project', 'Godot project', 'Choose the project folder', 'folder') + txt('folder', 'Into folder', 'fitt3d')
+    }[cur];
+    const temp = ['blender', 'maya', 'unreal'].includes(cur) ? txt('tempDir', 'Temp folder', info && info.tempDir ? info.tempDir : 'FITT3D send folder', 'folder') : '';
+    const extraTogs = {
+      blender: tog('emptyScene', 'Start in an empty scene', 'Removes the default cube, camera and light from the new Blender scene before the import.'),
+      unreal: tog('openAfter', 'Open the asset after import')
+    }[cur] || '';
+    const hint = {
+      maya: `In Maya, open the port once per session: in the Script Editor (MEL) run <code>commandPort -n ":${esc(c.port)}";</code>`,
+      unreal: 'Needs the Python Editor Script Plugin and Project Settings › Python › Enable Remote Execution in the open project.',
+      blender: 'Starts Blender and imports the file into a new scene.',
+      unity: 'Unity imports the file when you switch back to it.',
+      godot: 'Godot imports the file when you switch back to it.'
+    }[cur];
+    $('#sxBody').innerHTML = `
+      ${NATIVE ? '' : '<p class="note snd-warn">Sending straight to a tool needs the FITT3D desktop app. Here Send to saves the file with these settings instead.</p>'}
+      <div class="ex-grid">
+        <span class="ex-l">Format</span>${seg('fmt', [['glb', 'GLB', t.fbxOnly], ['fbx', 'FBX']])}
+        <span class="ex-l">Content</span>${dd('content', [['dressed', 'Full Model'], ['avatar', 'Avatar Only'], ['garments', 'Garment Only']])}
+        <span class="ex-l">Garments</span>${dd('scope', [['all', 'All'], ['visible', 'Visible'], ['selected', 'Selected Layer', !sel]], c.content === 'avatar')}
+        <span class="ex-l">Skeleton</span>${dd('rig', [['rigged', 'Rigged', noRig], ['static', 'Static']])}
+        <span class="ex-l">${o.rig === 'rigged' ? 'Default pose' : 'Baked pose'}</span>${dd('pose', EXPORT_POSES, noRig)}
+        <span class="ex-l">Units</span>${seg('units', [['m', 'm'], ['cm', 'cm']], glb)}
+        <span class="ex-l">Up axis</span>${seg('upAxis', [['y', 'Y up'], ['z', 'Z up']], glb)}
+      </div>
+      ${glb ? '<p class="note snd-note">GLB is always in metres with Y up. The tool converts it on import.</p>' : ''}
+      <div class="ex-togs">
+        ${tog('maps', 'Embed maps')}
+        ${tog('anims', 'Include animation clips', 'Clips loaded from the avatar file. Rigged GLB only.', o.rig !== 'rigged' || c.fmt !== 'glb' || !(S.clips || []).length)}
+        ${tog('cage', 'Include cages', "Adds each garment's low-poly cage as an extra mesh.")}
+        ${tog('cutZones', 'Remove hidden zones', 'Leaves out the avatar zones hidden under Body zones. Off: the whole avatar is sent.', c.content === 'garments' || !zHiddenCount())}
+        ${SETTINGS.exp.clothSim ? tog('clothMask', 'Cloth mask', "Writes each garment's cloth mask into its vertex colours and the cloth settings as properties of the mesh.") : ''}
+        ${tog('flipUV', 'Flip UVs vertically', "UVs are converted to each format's convention automatically. Tick this only if textures still come out upside down.")}
+      </div>
+      <div class="snd-sec">Where it goes</div>
+      <div class="ex-grid">${where}${temp}</div>
+      <div class="ex-togs snd-togs2">${extraTogs}${tog('replace', 'Replace if it exists', 'Off: a new copy is added with a number at the end of its name.')}</div>
+      ${hint ? `<p class="note snd-note">${hint}</p>` : ''}`;
+  };
+  root.innerHTML = `<div class="overlay" id="sxOverlay"><div class="window export-win snd-win" role="dialog" aria-modal="true" aria-label="Send settings">
+    <div class="win-head"><h3>Send settings</h3><button class="icon-btn ghost" type="button" id="sxX" aria-label="Close">${MIc('<path d="M5 5l10 10M15 5 5 15"/>')}</button></div>
+    <div class="win-tabs" role="tablist" id="sxTabs"></div>
+    <div class="win-body" id="sxBody"></div>
+    <div class="row ex-btns"><button class="link-btn snd-reset" type="button" id="sxReset">Reset to defaults</button><button class="btn" type="button" id="sxNo">Cancel</button><button class="btn primary" type="button" id="sxYes">Save</button></div></div></div>`;
+  draw();
+  if (NATIVE && typeof NATIVE.info === 'function') NATIVE.info().then(r => { info = r || null; if ($('#sxBody')) draw(); }).catch(() => {});
+  const close = () => { root.innerHTML = ''; document.removeEventListener('keydown', key, true); try { prev && prev.focus(); } catch (e) { /* ok */ } };
+  const key = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  document.addEventListener('keydown', key, true);
+  $('#sxTabs').addEventListener('click', ev => { const b = ev.target.closest('[data-sxtab]'); if (!b) return; cur = b.dataset.sxtab; draw(); });
+  $('#sxBody').addEventListener('click', async ev => {
+    const b = ev.target.closest('[data-sx]'); if (b && !b.disabled) { W[cur][b.dataset.sx] = b.dataset.v; draw(); return; }
+    const br = ev.target.closest('[data-sxb]');
+    if (br && NATIVE && typeof NATIVE.pick === 'function') {
+      const k = br.dataset.sxb, p = await NATIVE.pick({ kind: br.dataset.kind, current: W[cur][k] || '', title: k === 'program' ? 'Choose blender.exe' : 'Choose a folder' }).catch(() => null);
+      if (p) { W[cur][k] = p; draw(); }
+    }
+  });
+  $('#sxBody').addEventListener('change', ev => {
+    const c = ev.target.closest('[data-sxc]'); if (c) { W[cur][c.dataset.sxc] = c.checked; draw(); return; }
+    const d = ev.target.closest('[data-sxs]'); if (d) { W[cur][d.dataset.sxs] = d.value; draw(); }
+  });
+  $('#sxBody').addEventListener('input', ev => {
+    const i = ev.target.closest('[data-sxt]'); if (!i) return;
+    W[cur][i.dataset.sxt] = i.type === 'number' ? (parseInt(i.value, 10) || 0) : i.value;
+  });
+  $('#sxReset').onclick = () => { W[cur] = sendDefaults(sendTarget(cur)); if (sendTarget(cur).fbxOnly) W[cur].fmt = 'fbx'; draw(); };
+  $('#sxNo').onclick = close; $('#sxX').onclick = close;
+  $('#sxOverlay').addEventListener('pointerdown', e => { if (e.target.id === 'sxOverlay') close(); });
+  $('#sxYes').onclick = () => {
+    SEND_TARGETS.forEach(t => {
+      const c = W[t.id], keep = {};
+      [...SEND_EXPORT_KEYS, 'tempDir', 'replace', ...Object.keys(t.extra)].forEach(k => { keep[k] = typeof c[k] === 'string' ? c[k].trim() : c[k]; });
+      if (t.id === 'maya') keep.port = Math.min(65535, Math.max(1, parseInt(keep.port, 10) || 7001));
+      SEND.t[t.id] = keep;
+    });
+    saveSend(); close(); toast('Send settings saved');
+  };
+  $('#sxYes').focus();
+}
 /* ================= Menu bar: File · Edit · Settings · Info ================= */
 const DISCORD_URL = '';            // set the invite link here to enable File > Join Discord
 const MIc = d => `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -9437,6 +10522,7 @@ const MICONS = {
   heart: MIc('<path d="M10 16s-6-3.6-6-8a3.3 3.3 0 0 1 6-2 3.3 3.3 0 0 1 6 2c0 4.4-6 8-6 8z"/>'),
   trash: MIc('<path d="M4 6h12M8 6V4.5h4V6M5.5 6l.8 10h7.4l.8-10M8.5 9v4.5M11.5 9v4.5"/>'),
   tour: MIc('<circle cx="10" cy="10" r="7"/><path d="m8.2 7 4.6 3-4.6 3z"/>'),
+  send: MIc('<path d="M17 3 8.5 11.5M17 3l-5 14-3.5-5.5L3 8z"/>'),
   importI: MIc('<path d="M10 3v10M6.5 9.5 10 13l3.5-3.5M3.5 14.5V17h13v-2.5"/>'),
   tee: MIc('<path d="M7 3 3.5 5.2l1.4 2.7 1.6-.9V17h7V7l1.6.9 1.4-2.7L13 3c-.5 1.2-1.7 2-3 2s-2.5-.8-3-2z"/>'),
   person: MIc('<circle cx="10" cy="5" r="2.6"/><path d="M4.5 17c.6-3.4 2.7-5.2 5.5-5.2s4.9 1.8 5.5 5.2"/>'),
@@ -9464,6 +10550,8 @@ const ACTIONS = [
   ['file.export', 'File', 'Export dressed avatar', () => exportDialog({ content: 'dressed' }), 'Ctrl+E'],
   ['file.exportAvatar', 'File', 'Export avatar only', () => exportDialog({ content: 'avatar' })],
   ['file.exportGarments', 'File', 'Export garments', () => exportDialog({ content: 'garments' })],
+  ...SEND_TARGETS.map(t => ['send.' + t.id, 'File', 'Send to ' + t.name, () => sendTo(t.id)]),
+  ['send.settings', 'File', 'Send settings', () => sendSettingsDialog()],
   ['edit.undo', 'Edit', 'Undo', () => (K ? sculptUndo() : doUndo()), 'Ctrl+Z'],
   ['edit.redo', 'Edit', 'Redo', () => doRedo(), 'Ctrl+Shift+Z'],
   ['edit.selectLast', 'Edit', 'Select last', () => selectLast()],
@@ -9590,7 +10678,8 @@ function menuHTML(which) {
   if (which === 'file') return item('file.save', MICONS.save, 'Save local') + item('file.saveAs', MICONS.saveAs, 'Save local as…') + '<hr>' +
     item('file.open', MICONS.open, 'Open local…') + '<hr>' +
     sub(MICONS.importI, 'Import', item('file.importGarment', MICONS.tee, 'Garment…') + item('file.importAvatar', MICONS.person, 'Avatar…')) +
-    sub(MICONS.export, 'Export', item('file.export', MICONS.person, 'Dressed avatar…') + item('file.exportAvatar', MICONS.person, 'Avatar only…') + item('file.exportGarments', MICONS.tee, 'Garments…')) + '<hr>' +
+    sub(MICONS.export, 'Export', item('file.export', MICONS.person, 'Dressed avatar…') + item('file.exportAvatar', MICONS.person, 'Avatar only…') + item('file.exportGarments', MICONS.tee, 'Garments…')) +
+    sub(MICONS.send, 'Send to', SEND_TARGETS.map(t => item('send.' + t.id, '', t.name)).join('') + '<hr>' + item('send.settings', '', 'Send settings…')) + '<hr>' +
     (DISCORD_URL ? item('discord', MICONS.discord, 'Join Discord') : soon(MICONS.discord, 'Join Discord', 'Soon'));
   if (which === 'edit') {
     const u = undoLabel(), r = redoLabel();
@@ -9614,6 +10703,9 @@ function menuHTML(which) {
       <div class="mb-row"><span>Liquid cage for garments</span><button type="button" class="switch" role="switch" data-set="exp.liquidCage" aria-checked="${SETTINGS.exp.liquidCage}" aria-label="Liquid cage for garments"></button></div>
       <div class="mb-row"><span>Retarget garments to each avatar</span><button type="button" class="switch" role="switch" data-set="exp.retarget" aria-checked="${SETTINGS.exp.retarget}" aria-label="Retarget garments to each avatar" title="A garment remembers the avatar it was first fitted on. On another avatar it is reshaped to that avatar's proportions (arm and leg length and direction, body width and depth) before fitting."></button></div>
       <div class="mb-row"><span>Cloth dynamics for garments</span><button type="button" class="switch" role="switch" data-set="exp.clothSim" aria-checked="${SETTINGS.exp.clothSim}" aria-label="Cloth dynamics for garments"></button></div>
+      <div class="mb-row"><span>Auto place garments</span><button type="button" class="switch" role="switch" data-set="exp.autoPlace" aria-checked="${SETTINGS.exp.autoPlace}" aria-label="Auto place garments" title="Adds an Auto place button to Adjust fit and runs it when you import a garment: the garment is put on the body from the avatar's joints (shoulders, hips, waist) and the pose is matched to it."></button></div>
+      <div class="mb-row"><span>Wrinkle lines</span><button type="button" class="switch" role="switch" data-set="exp.wrinkles" aria-checked="${SETTINGS.exp.wrinkles}" aria-label="Wrinkle lines" title="Adds Wrinkle lines to Garment options: draw lines on the cage and the garment folds or creases along them, in up to three sets with their own Pinch, Width and Integrity."></button></div>
+      <div class="mb-row"><span>Use Rust core</span><button type="button" class="switch" role="switch" data-set="exp.rustCore" aria-checked="${SETTINGS.exp.rustCore}" aria-label="Use Rust core" title="Runs the parts of the fitting maths already ported to Rust (WebAssembly) instead of JavaScript. Same results, faster. Ported so far: Fit check (Clipping, Weights), binding a garment to its cage, and moving it with the cage."></button></div>
       <hr>${item('keys', MICONS.keys, 'Keyboard shortcuts…')}
       <hr>${item('wipe', MICONS.trash, 'Delete browser data…', 'data-danger')}`;
   }
@@ -9646,7 +10738,7 @@ document.addEventListener('click', ev => {
     if (set.classList.contains('switch')) SETTINGS[grp][key] = !SETTINGS[grp][key]; else SETTINGS[grp][key] = +set.dataset.v;
     saveSettings();
     if (grp === 'autosave' && SETTINGS.autosave.on) { S.lastAuto = Date.now(); saveSession(); }
-    if (grp === 'exp') { updateRigBtn(); renderSculptBox(); if (key === 'retarget' && !F && [...S.equipped.values()].some(e => e.def.custom)) setTimeout(() => refitAll(false), 50); }
+    if (grp === 'exp') { updateRigBtn(); renderSculptBox(); if (key === 'rustCore') { if (SETTINGS.exp.rustCore) rustCoreLoad(); fitCheckSync(true); } if (key === 'autoPlace' && F) renderFitPanel(); if (key === 'wrinkles' && !K) renderSculptBox(); if (key === 'clothSim') { if (!SETTINGS.exp.clothSim) vsStop(true); vsSync(); } if (key === 'retarget' && !F && [...S.equipped.values()].some(e => e.def.custom)) setTimeout(() => refitAll(false), 50); }
     refreshMenu(); return;
   }
   const it = ev.target.closest('[data-act]'); if (!it || it.disabled) return;
@@ -9837,7 +10929,7 @@ async function buildProject() {
   const garments = (S.layerOrder || []).filter(id => S.customLib.has(id)).map(id => {
     const e = S.customLib.get(id), src = e.custom || {};
     return { id, name: e.def.name, tag: e.def.tag, order: e.def.order, thumb: e.def.thumb || null, fileName: e.fileName, buf: e.fileBuf,
-      place: src.place || e.saved?.place, pose: src.pose || e.saved?.pose, fit: src.fit || e.saved?.fit, marks: src.marks || e.saved?.marks || null, sculpt: e.sculptDelta || null, liq: e.liq || null, cloth: e.cloth || null, sculptAmt: e.sculptAmt ?? null, pinW: e.pinW || null, detail: e.detail || null, maps: e.maps || null, blend: e.blend ?? null, blendW: e.blendW || null, kind: e.kind || null, acc: e.acc || null, noRecv: !!e.noRecv, noCast: !!e.noCast, lforce: e.lforce || null, glatt: e.glatt && e.glatt.length ? e.glatt : null, cage: (e.custom && e.custom.cageFile) || e.cageFile || null };
+      place: src.place || e.saved?.place, pose: src.pose || e.saved?.pose, fit: src.fit || e.saved?.fit, marks: src.marks || e.saved?.marks || null, sculpt: e.sculptDelta || null, liq: e.liq || null, easeAdj: e.easeAmt || null, wrk: e.wrk && e.wrk.lines && e.wrk.lines.length ? e.wrk : null, cloth: e.cloth || null, sculptAmt: e.sculptAmt ?? null, pinW: e.pinW || null, detail: e.detail || null, maps: e.maps || null, blend: e.blend ?? null, blendW: e.blendW || null, kind: e.kind || null, acc: e.acc || null, noRecv: !!e.noRecv, noCast: !!e.noCast, lforce: e.lforce || null, glatt: e.glatt && e.glatt.length ? e.glatt : null, cage: (e.custom && e.custom.cageFile) || e.cageFile || null };
   });
   let avatar;
   if (S.isMannequin) avatar = { kind: 'mannequin', params: { ...S.params } };
@@ -9943,7 +11035,7 @@ async function openProject(file, handle) {
       const old = S.customLib.get(g.id); if (old && old.custom) old.custom = null;
       const tag = S.sections.some(s => s.id === g.tag) ? g.tag : 'unsorted';
       const e = { def: { id: g.id, name: g.name, cat: 'Custom', slot: g.id, custom: true, tag, order: g.order ?? 0, thumb: g.thumb }, custom: null, mesh: null,
-        fileBuf: g.buf, fileName: g.fileName, saved: { place: g.place, pose: g.pose, fit: g.fit, marks: g.marks || null }, sculptDelta: g.sculpt || null, liq: g.liq || null, cloth: g.cloth || null, sculptAmt: g.sculptAmt ?? undefined, pinW: g.pinW || null, detail: g.detail || null, maps: g.maps || null, blend: g.blend ?? undefined, blendW: g.blendW || null, kind: g.kind || undefined, acc: g.acc || null, noRecv: !!g.noRecv, noCast: !!g.noCast, lforce: g.lforce || null, glatt: g.glatt || null, cageFile: g.cage || null, added: Date.now() };
+        fileBuf: g.buf, fileName: g.fileName, saved: { place: g.place, pose: g.pose, fit: g.fit, marks: g.marks || null }, sculptDelta: g.sculpt || null, liq: g.liq || null, easeAmt: g.easeAdj || 0, wrk: g.wrk || null, cloth: g.cloth || null, sculptAmt: g.sculptAmt ?? undefined, pinW: g.pinW || null, detail: g.detail || null, maps: g.maps || null, blend: g.blend ?? undefined, blendW: g.blendW || null, kind: g.kind || undefined, acc: g.acc || null, noRecv: !!g.noRecv, noCast: !!g.noCast, lforce: g.lforce || null, glatt: g.glatt || null, cageFile: g.cage || null, added: Date.now() };
       S.customLib.set(g.id, e); saveItem(e);
     }
     renderLibrary();
@@ -10413,7 +11505,7 @@ const TOUR = [
   { sel: '#avatarSec', t: 'Avatar', b: 'Measurements with a tape tool, Map binding for custom skeletons, and textures for the avatar. Import your own avatar from the top bar.' },
   { sel: '#layersSec', t: 'Layers', b: 'The stacking order from skin outward. Select a layer and use Move to push it out or in. The forces icon sets how it receives and casts push from other garments.' },
   { sel: '#garmentSec', t: 'Garment options', b: 'Options for the selected garment: Adjust fit and pose, Sculpt, Layer transition and Layer forces. Accessories add the deform mask, lattice and Parent to joint.' },
-  { sel: '#exportBtn', t: 'Export', b: 'Export the dressed avatar, the avatar alone or just the garments, as GLB or FBX, rigged or static, in the pose you choose. Also under File > Export.' },
+  { sel: '#exportBtn', t: 'Export', b: 'Export the dressed avatar, the avatar alone or just the garments, as GLB or FBX, rigged or static, in the pose you choose. Also under File > Export. The arrow next to it sends the file straight to Blender, Maya, Unreal Engine, Unity or Godot.' },
   { sel: '#menubar', t: 'Menu', b: 'Save and open projects as .ft3d, undo and redo, autosave and viewport settings, keyboard shortcuts, and patch notes. That is it, have fun fitting.' }
 ];
 let tourI = -1;
@@ -11001,6 +12093,7 @@ window.addEventListener('unhandledrejection', () => { if (S.restoring && window.
 (async function boot() {
   const SP = v => { if (window.fittSplash) window.fittSplash.set(v); };
   SP(30);
+  if (SETTINGS.exp.rustCore) rustCoreLoad();
   resize(); renderSliders(); renderPoses(); renderWearList(); renderLibrary();
   setOrbit('default'); setCam({ fov: VIEW.fov, min: VIEW.min, max: VIEW.max }); setBg(VIEW.bg);
   frameCamera(1.75);

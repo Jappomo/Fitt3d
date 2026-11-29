@@ -1,0 +1,14 @@
+{
+  "name": "fitt3d",
+  "version": "0.1.9",
+  "private": true,
+  "description": "FITT3D garment fitting app. Sources in src/, built into index.html.",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "watch": "node tools/build.mjs --watch",
+    "check": "node tools/build.mjs --check",
+    "core": "node tools/build-core.mjs",
+    "test:core": "node tools/test-core.mjs"
+  }
+}

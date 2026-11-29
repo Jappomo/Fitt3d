@@ -1,0 +1,9 @@
+/* viewport + inspector share one frame: straight seam, light edge */
+@media (min-width:1001px){
+  .stage{border-radius:var(--r-lg) 0 0 var(--r-lg);border-right:0;box-shadow:none}
+  .inspector{position:relative;margin-left:-14px;border-radius:0 var(--r-lg) var(--r-lg) 0;border-left:0;
+    background:var(--panel);box-shadow:none;overflow:visible}
+  .inspector>.scroll{border-radius:0 var(--r-lg) var(--r-lg) 0}
+  .inspector::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;pointer-events:none;z-index:2;
+    background:linear-gradient(180deg,transparent 0,rgba(143,124,248,.45) 22%,rgba(161,147,255,.95) 50%,rgba(143,124,248,.45) 78%,transparent 100%)}
+}

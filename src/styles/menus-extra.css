@@ -1,0 +1,10 @@
+/* compact top bar export */
+.export-btn{height:30px;padding:0 12px 0 10px;border-radius:8px;background:transparent;border:1px solid var(--line-2);color:var(--ink-2);font:500 var(--fs-base)/1 var(--f);gap:8px}
+.export-btn:hover{background:var(--panel-3);color:#fff;border-color:rgba(143,124,248,.55)}
+.export-btn svg{width:14px;height:14px}
+/* menu submenus */
+.mb-sub{position:relative}
+.mb-item.has-sub .sub-chev{margin-left:auto;width:12px;height:12px;color:var(--faint)}
+.mb-subm{position:absolute;left:calc(100% + 4px);top:-7px;min-width:190px;display:none}
+.mb-sub:hover>.mb-subm,.mb-sub:focus-within>.mb-subm{display:grid}
+.mb-sub:hover>.has-sub{background:var(--panel-3);color:#fff}

@@ -1,0 +1,25 @@
+/* shortcuts + patch notes + save-as windows */
+.keys-list{display:grid;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);overflow:hidden}
+.key-row{display:flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;min-height:40px}
+.key-row+.key-row{border-top:1px solid var(--line)}
+.key-row .kl{flex:1;font-size:var(--fs-base);color:var(--ink-2)}
+.key-row .kx{width:26px;flex:none}
+.key-row .grp{font:500 var(--fs-xs)/1 var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-right:8px}
+.key-cap{min-width:120px;height:28px;padding:0 10px;border-radius:8px;border:0;background:rgba(255,255,255,.06);color:var(--ink);font:500 var(--fs-md)/1 var(--f-mono);cursor:pointer;transition:background .12s}
+.key-cap:hover{background:rgba(255,255,255,.1)}
+.key-cap.empty{color:var(--faint);font-family:var(--f)}
+.key-cap.empty{background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.key-cap.rec{background:rgba(92,201,213,.14);color:var(--teal);box-shadow:inset 0 0 0 1px rgba(92,201,213,.5)}
+.key-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 20px 18px;border-top:1px solid var(--line)}
+.key-foot .sp{flex:1}
+.pn-ver{display:grid;gap:8px;padding:14px 0}
+.pn-ver+.pn-ver{border-top:1px solid var(--line)}
+.pn-ver h4{margin:0;display:flex;align-items:baseline;gap:10px;font:600 var(--fs-xl)/1 var(--f)}
+.pn-ver h4 small{font:500 var(--fs-sm)/1 var(--f-mono);color:var(--muted)}
+.pn-ver ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--ink-2);font-size:var(--fs-base)}
+.pn-ver .cur{font:500 var(--fs-xs)/1 var(--f);letter-spacing:.06em;text-transform:uppercase;padding:4px 6px;border-radius:6px;background:var(--teal-soft);color:var(--teal)}
+.name-input{height:36px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);padding:0 12px;color:#fff;font:500 var(--fs-lg) var(--f);outline:0;width:100%}
+.name-input:focus{border-color:rgba(143,124,248,.7)}
+.sec-act{position:absolute;top:13px;right:14px;height:20px;line-height:20px;font-size:var(--fs-base)}
+.card-sec.closed .sec-act{display:none}
+

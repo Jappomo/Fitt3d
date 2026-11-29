@@ -1,0 +1,9 @@
+/* loading intro */
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:24px;background:radial-gradient(900px 600px at 50% 40%,#23272e 0,#1b1e23 70%);transition:opacity .55s ease,visibility .55s}
+#splash img{width:56px;height:auto;filter:drop-shadow(0 10px 18px rgba(90,70,230,.45));animation:spPulse 1.8s ease-in-out infinite}
+#splash .sp-bar{width:180px;height:3px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+#splash .sp-bar i{display:block;height:100%;width:0;border-radius:4px;background:#5cc9d5;box-shadow:0 0 10px rgba(92,201,213,.6)}
+#splash.out{opacity:0;visibility:hidden}
+@keyframes spPulse{50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){#splash img{animation:none}}
+

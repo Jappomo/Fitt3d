@@ -1,0 +1,21 @@
+# Styles: files in load order (paths relative to this file). The build joins them as-is.
+
+# (root)
+base.css
+wardrobe.css
+viewport.css
+inspector.css
+modals-menus-toast.css
+frame.css
+demos.css
+loading.css
+menubar.css
+desktop-titlebar.css
+windows.css
+accessories.css
+focus-mode.css
+menus-extra.css
+export-window.css
+send-to.css
+shortcuts.css
+global-rules.css

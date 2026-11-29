@@ -1,0 +1,17 @@
+    <aside class="panel wardrobe" aria-label="Wardrobe">
+      <div class="rail">
+        <button class="icon-btn" type="button" id="wardExpand" aria-label="Expand wardrobe" title="Expand wardrobe"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l5 5-5 5"/></svg></button>
+        <div class="rail-secs" id="railSecs"></div>
+        <button class="icon-btn" type="button" id="railImport" aria-label="Import garment" title="Import garment"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v12M4 10h12"/></svg></button>
+      </div>
+      <div class="full">
+        <div class="panel-head"><h2>Wardrobe <span class="meta" id="wCount"></span></h2>
+          <button class="icon-btn ghost" type="button" id="wardToggle" aria-label="Collapse wardrobe" title="Collapse wardrobe"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l-5 5 5 5"/></svg></button></div>
+        <div class="lib-tools">
+          <label class="lib-search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.2"/><path d="m13 13 3.5 3.5"/></svg><input type="search" id="libSearch" placeholder="Search library" aria-label="Search library"></label>
+          <button class="icon-btn" type="button" id="libAddSec" title="New section" aria-label="New section"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5h5.5l1.8 1.8h7.7v9.2h-15z"/><path d="M10 9.5v4.5M7.8 11.8h4.5"/></svg></button>
+          <button class="icon-btn" type="button" id="libImport" title="Import garment" aria-label="Import garment"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M6 9l4 4 4-4M3.5 14.5v2.5h13v-2.5"/></svg></button>
+        </div>
+        <div class="scroll"><div class="library" id="library"></div><div class="demos" id="demoList" hidden></div></div>
+      </div>
+    </aside>

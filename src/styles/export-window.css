@@ -1,0 +1,31 @@
+/* export window */
+.export-win{width:min(560px,100%);max-height:min(720px,calc(100% - 32px))}
+.ex-grid{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;align-items:center}
+.ex-l{font:500 var(--fs-base)/1.2 var(--f);color:var(--muted)}
+.ex-seg{justify-self:start;flex-wrap:wrap}
+.ex-seg button[disabled]{opacity:.4;cursor:default}
+.ex-grid .clip-sel{justify-self:stretch;width:100%;max-width:none;height:28px;color:var(--text,#fff);background:transparent;border:1px solid var(--line);border-radius:8px;padding:0 6px;cursor:pointer}
+.ex-grid .clip-sel:hover:not([disabled]){border-color:rgba(255,255,255,.22)}
+.ex-grid .clip-sel[disabled]{opacity:.4;cursor:default}
+.ex-grid .clip-sel option{background:#1b1e24}
+.ex-grid .ex-seg{justify-self:start;display:inline-grid;grid-template-columns:56px 56px}
+.ex-grid .ex-seg button{height:24px;padding:0 8px;font-size:var(--fs-md)}
+.ex-grid .ex-seg button{justify-content:center;text-align:center}
+.export-win{width:min(460px,100%)}
+.ex-togs{margin-bottom:4px}
+.ex-warn{margin:12px 0 0}
+.ex-togs{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:18px 0 16px;padding-top:16px;border-top:1px solid var(--line)}
+.ex-tog{display:flex;align-items:center;gap:8px;font:400 var(--fs-base)/1.2 var(--f);color:var(--ink-2);cursor:pointer}
+.ex-tog input{width:15px;height:15px;margin:0;accent-color:var(--accent)}
+.ex-tog.off{opacity:.45;cursor:default}
+.ex-tog .tip{margin-left:2px}
+.ex-info{border:1px solid var(--line);border-radius:12px;background:var(--bg-2);padding:12px 14px;display:grid;gap:10px}
+.ex-file{display:flex;align-items:center;gap:8px;min-width:0}
+.ex-file svg{width:16px;height:16px;color:var(--accent);flex:none}
+.ex-file b{font:600 var(--fs-base)/1.2 var(--f-mono);color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex-file span{margin-left:auto;font:400 var(--fs-md)/1.2 var(--f);color:var(--faint);white-space:nowrap}
+.ex-stats{display:flex;flex-wrap:wrap;gap:6px 16px;font:400 var(--fs-md)/1.3 var(--f);color:var(--muted)}
+.ex-stats b{color:var(--ink-2);font-weight:600}
+.ex-warn{margin:0;color:#ffb3cc}
+.export-win .ex-btns{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px 16px;border-top:1px solid var(--line)}
+@media (max-width:560px){.ex-grid{grid-template-columns:1fr}.ex-togs{grid-template-columns:1fr}}

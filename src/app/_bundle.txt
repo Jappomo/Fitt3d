@@ -1,0 +1,231 @@
+# App script: files in load order (paths relative to this file). The build joins them as-is.
+
+# core
+core/prelude.js
+
+# materials
+materials/procedural-textures.js
+
+# avatar
+avatar/mannequin.js
+avatar/body-analysis.js
+
+# materials
+materials/matte.js
+
+# core
+core/settings.js
+core/assets.js
+core/rust-core.js
+
+# garments
+garments/catalog.js
+garments/shell-fitting.js
+
+# materials
+materials/fabric-material.js
+
+# viewport
+viewport/scene.js
+
+# core
+core/state.js
+
+# ui
+ui/status-toast.js
+
+# avatar
+avatar/character.js
+
+# garments
+garments/equip.js
+
+# avatar
+avatar/poses.js
+
+# io
+io/import.js
+
+# ui
+ui/wardrobe-panel.js
+
+# viewport
+viewport/loop.js
+
+# fitting
+fitting/fit-params.js
+fitting/pose-bones.js
+fitting/placement.js
+fitting/session.js
+fitting/core-fit.js
+fitting/ui/fit-panel.js
+fitting/ui/parts-list.js
+fitting/ui/snap-points.js
+fitting/ui/custom-cage.js
+fitting/ui/gizmo-bar.js
+fitting/auto-place.js
+
+# io
+io/file-drop.js
+
+# layers
+layers/stack.js
+layers/transition.js
+layers/ui/layer-forces.js
+layers/ui/influence-popover.js
+layers/ui/layers-panel.js
+
+# viewport
+viewport/selection.js
+
+# sculpt
+sculpt/brushes.js
+sculpt/transition-paint.js
+sculpt/strokes.js
+sculpt/input.js
+sculpt/brush-helpers.js
+sculpt/sculpt-layer.js
+sculpt/ui/panel-pieces.js
+
+# liquid-cage
+liquid-cage/layer.js
+liquid-cage/pinch.js
+
+# cloth
+cloth/setup.js
+cloth/mask.js
+cloth/arrows.js
+cloth/solver.js
+cloth/mode.js
+cloth/export.js
+
+# layers
+layers/ui/transition-panel.js
+
+# fitting
+fitting/fit-check.js
+
+# sculpt
+sculpt/ui/sculpt-panel.js
+garments/ease-adjust.js
+sculpt/wrinkles.js
+cloth/viewport-sim.js
+
+# cage
+cage/builder.js
+cage/pieces.js
+cage/remesh.js
+cage/proxy-topology.js
+cage/custom-cage.js
+cage/proxy-build.js
+cage/binding.js
+
+# fitting
+fitting/retarget.js
+fitting/fit-and-bind.js
+
+# library
+library/library.js
+library/storage.js
+library/thumbnails.js
+library/ui/render.js
+library/ui/interactions.js
+library/ui/rename-and-drag.js
+
+# avatar
+avatar/default-avatar.js
+avatar/measurements/tapes.js
+avatar/measurements/panel.js
+avatar/measurements/session.js
+avatar/body-zones/zones.js
+avatar/body-zones/rings.js
+avatar/body-zones/slicing.js
+avatar/body-zones/panel.js
+avatar/textures.js
+avatar/map-binding/binding.js
+avatar/map-binding/joint-picker.js
+
+# accessories
+accessories/accessories.js
+accessories/lattice-math.js
+accessories/placement.js
+accessories/bind.js
+accessories/convert.js
+accessories/viewport-helpers.js
+accessories/mask-paint.js
+accessories/position-snap.js
+accessories/lattice-deform.js
+accessories/input.js
+accessories/panel.js
+
+# garment-lattice
+garment-lattice/apply.js
+garment-lattice/session.js
+garment-lattice/panel.js
+
+# export
+export/targets.js
+export/collect.js
+export/glb.js
+export/fbx.js
+export/dialog.js
+export/send-to.js
+
+# ui
+ui/menu-icons.js
+ui/actions.js
+ui/tooltips.js
+ui/menus.js
+ui/shortcuts.js
+ui/patch-notes.js
+
+# project
+project/undo.js
+project/ft3d-files.js
+
+# rig
+rig/reference.js
+rig/cross-sections.js
+rig/joints.js
+rig/weights.js
+rig/build.js
+rig/rig-mode.js
+
+# ui
+ui/tour.js
+
+# core
+core/wipe-data.js
+
+# ui
+ui/inspector-sections.js
+
+# viewport
+viewport/view-modes.js
+viewport/camera.js
+viewport/frame-stats.js
+
+# ui
+ui/dialogs.js
+
+# library
+library/item-menu.js
+
+# io
+io/downloads.js
+
+# garments
+garments/maps.js
+
+# ui
+ui/garment-window.js
+
+# project
+project/autosave.js
+
+# (root)
+boot.js
+
+# ui
+ui/about.js
+ui/param-tooltips.js

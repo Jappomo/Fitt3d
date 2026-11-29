@@ -1,0 +1,17 @@
+/* accessories */
+.acc-banner{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:calc(100% - 220px);padding:8px 10px 8px 14px;border-radius:14px;background:rgba(34,38,44,.96);border:1px solid rgba(92,201,213,.45);box-shadow:var(--shadow),0 0 18px rgba(92,201,213,.15);backdrop-filter:blur(10px)}
+.acc-banner .ab-txt{font-size:var(--fs-base);color:var(--ink);max-width:340px;line-height:1.35}
+.acc-banner .ab-sl{display:flex;align-items:center;gap:6px;font-size:var(--fs-md);color:var(--muted)}
+.acc-banner .ab-sl input{width:90px}
+.acc-banner .ab-sp{flex:1}
+.ghost-btn{background:transparent;border-style:dashed;color:var(--muted)}
+.ghost-btn:hover{color:var(--ink)}
+.snap-steps{margin:0;padding-left:18px;display:grid;gap:6px;font-size:var(--fs-base);color:var(--muted)}
+.snap-steps li.on{color:#fff}
+.snap-steps li.done{color:var(--teal)}
+.row-l{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:var(--fs-base);color:var(--ink-2)}
+.row-l .lbl{display:inline-flex;align-items:center;gap:6px}
+#fitPlace{gap:16px;padding:4px 0 2px}
+#fitPlace .row-l{min-height:34px}
+#fitPlace .mb-seg button{padding:7px 12px}
+

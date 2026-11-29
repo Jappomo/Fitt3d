@@ -1,0 +1,60 @@
+    <aside class="panel inspector" aria-label="Inspector">
+      <div class="scroll">
+        <section class="card-sec rig-sec" id="rigSec" hidden><div class="sec-body" id="rigBox"></div></section>
+        <section class="card-sec" id="avatarSec" data-col="avatar">
+          <button class="sec-toggle" type="button" aria-expanded="true"><span class="chev" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 2 7 5 3.5 8"/></svg></span><h2>Avatar</h2><span class="meta" id="rigInfo"></span></button>
+          <div class="sec-body" id="charSec">
+            <div class="src"><b id="srcName">Avatar</b><button class="link-btn" id="mannequinBtn" type="button" hidden>Use default avatar</button></div>
+            <button class="btn block" type="button" id="buildRigBtn" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="4" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="5.5" cy="16" r="1.6"/><circle cx="14.5" cy="16" r="1.6"/><path d="M10 5.6v2.8M9 11.3l-2.6 3.3M11 11.3l2.6 3.3"/></svg>Build rig<span class="exp-tag" style="margin-left:auto">Experimental</span></button>
+            <button class="btn block" type="button" id="measToggle" aria-expanded="false" aria-controls="measPanel"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="10" r="5.5"/><circle cx="8" cy="10" r="1.6"/><path d="M13.5 10h4.5v3.5M15 10v2M17 10v1.5"/></svg>Measurements<span class="tg-val" id="measHVal"></span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 8 4 4 4-4"/></svg></button>
+            <div class="meas-panel" id="measPanel" hidden>
+            <div class="m-height" id="mHeight"></div>
+            <div class="m-tabs" role="tablist" aria-label="Measurements" id="mTabs"></div>
+            <div class="m-panel" role="tabpanel" id="mPanel"></div>
+            </div>
+            <button class="btn block" type="button" id="zoneToggle" aria-expanded="false" aria-controls="zonePanel"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="5.5" r="2.5"/><circle cx="5.5" cy="14.5" r="2.5"/><path d="M7.6 6.9 17 14M7.6 13.1 17 6"/></svg>Body zones<span class="z-chip" id="zoneChip" hidden></span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 8 4 4 4-4"/></svg></button>
+            <div class="zone-panel" id="zonePanel" hidden></div>
+            <button class="btn block bind-toggle" type="button" id="bindToggle" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="4" r="1.6"/><circle cx="5" cy="10" r="1.6"/><circle cx="15" cy="10" r="1.6"/><circle cx="10" cy="16" r="1.6"/><path d="M10 5.6v8.8M6.4 9.2 8.8 5.2M13.6 9.2 11.2 5.2"/></svg>Map binding<svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 8 4 4 4-4"/></svg></button>
+            <div class="bind-panel" id="bindPanel" hidden></div>
+            <button class="btn block" type="button" id="avTexBtn" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="3"/><path d="m3.5 13.5 4-4 3 3 2-2 4 4"/><circle cx="13" cy="7" r="1.4"/></svg>Load textures<svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 8 4 4 4-4"/></svg></button>
+            <div class="tex-panel" id="avTexPanel" hidden></div>
+            <div id="bodyCtl"><div class="sliders" id="sliders"></div><p class="note">Change the body and every garment refits on release.</p></div>
+            <dl id="measure" hidden></dl><p id="importNote" hidden></p>
+          </div>
+        </section>
+        <section class="card-sec" id="layersSec" data-col="layers">
+          <button class="sec-toggle" type="button" aria-expanded="true"><span class="chev" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 2 7 5 3.5 8"/></svg></span><h2>Layers</h2><span class="meta" id="layerCount"></span></button>
+          <div class="sec-body">
+            <div class="ly-tools" id="lyTools"><span>Move</span>
+              <button class="btn small ly-arrow" type="button" id="lyUp" disabled title="Move layer out" aria-label="Move layer out"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5"/></svg></button>
+              <button class="btn small ly-arrow" type="button" id="lyDown" disabled title="Move layer in" aria-label="Move layer in"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5v10M5.5 10.5 10 15l4.5-4.5"/></svg></button></div>
+            <div class="ly-end">Outside</div>
+            <ol class="ly-list" id="layerList"></ol>
+            <div class="ly-end">Next to skin</div>
+          </div>
+        </section>
+        <section class="card-sec" id="garmentSec" data-col="garment">
+          <button class="sec-toggle" type="button" aria-expanded="true"><span class="chev" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 2 7 5 3.5 8"/></svg></span><h2>Garment options</h2></button>
+          <button class="link-btn sec-act" type="button" id="sculptDesel" hidden>Deselect</button>
+          <div class="sec-body">
+            <div id="sculptBox" class="g-actions"></div>
+            <div class="fit-sec" id="fitSec" hidden>
+              <div class="mode-bar"><span>Fitting</span><b id="fitName"></b><button class="link-btn" id="resetPlace" type="button">Reset</button></div>
+              <p class="meta" id="fitMeta" style="margin:8px 0 12px"></p>
+              <button class="btn block acc-btn" id="fitAccBtn" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7V5.5a4 4 0 0 1 8 0V7M4 7h12l-1 10H5z"/></svg><span id="fitAccTxt">Import as accessory</span><span class="tip" id="tipAcc" tabindex="0" role="button">?</span></button>
+              <ol class="steps">
+                <li><h3><span>Place it on the body</span></h3><div id="autoPlaceRow" style="display:flex;align-items:center;gap:8px" hidden><button class="btn small" id="autoPlace" type="button">Auto place</button><span class="exp-tag">Experimental</span><span class="tip" id="tipAutoPlace" tabindex="0" role="button">?</span></div><div class="sliders" id="fitPlace"></div>
+                  <div class="see-row"><label class="toggle"><input type="checkbox" id="seeThrough" checked> See-through garment<span class="tip" id="tipSee" tabindex="0" role="button">?</span></label>
+                    <input type="color" id="seeCol" value="#9fd8ff" title="See-through colour" aria-label="See-through colour"></div><div id="fitSnapBox"></div></li>
+                <li><h3><span>Pose the body to match</span></h3>
+                  <div style="display:flex;align-items:center;gap:8px"><button class="btn small" id="autoPose" type="button">Auto-match pose</button><span class="tip" id="tipAuto" tabindex="0" role="button">?</span></div><div class="sliders" id="fitPose"></div></li>
+                <li><h3><span>Fit and bind</span></h3><div class="sliders" id="fitFit"></div></li>
+              </ol>
+              <div class="done-row" style="margin-top:14px"><button class="btn" id="cancelFit" type="button">Cancel</button><button class="btn primary" id="bindBtn" type="button">Done</button></div>
+            </div>
+            <div id="wearList" hidden></div><span id="wearCount" hidden></span>
+          </div>
+        </section>
+        <button class="btn block fit-return" type="button" id="fitReturn" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 3.5 9.5 8 14"/><path d="M4 9.5h8.5a4 4 0 0 1 0 8H11"/></svg>Return to fitting</button>
+      </div>
+    </aside>

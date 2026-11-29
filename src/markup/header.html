@@ -1,0 +1,22 @@
+  <header class="bar">
+    <div class="win-title" id="winTitle" aria-hidden="true"><b id="winProj">Untitled project</b><span>· FITT3D</span></div>
+    <div class="brand">
+      <button class="logo-btn" type="button" id="aboutBtn" aria-label="About FITT3D" title="About FITT3D"><img src="{{png:images/bar-logo.png}}" alt="" width="40" height="41"></button>
+      <nav class="menubar" id="menubar" aria-label="Main menu">
+        <button type="button" class="mb-btn" data-menu="file" aria-haspopup="menu" aria-expanded="false">File</button>
+        <button type="button" class="mb-btn" data-menu="edit" aria-haspopup="menu" aria-expanded="false">Edit</button>
+        <button type="button" class="mb-btn" data-menu="settings" aria-haspopup="menu" aria-expanded="false">Settings</button>
+        <button type="button" class="mb-btn" data-menu="info" aria-haspopup="menu" aria-expanded="false">Info</button>
+      </nav>
+      <span class="proj-name" id="projName" hidden></span>
+    </div>
+    <div class="bar-actions">
+      <input type="file" id="fileIn" accept=".glb,.gltf,.fbx,.obj" hidden>
+      <input type="file" id="garmentIn" accept=".glb,.gltf,.fbx,.obj" hidden>
+      <input type="file" id="reloadIn" accept=".glb,.gltf,.fbx,.obj" hidden>
+      <input type="file" id="mapIn" accept="image/png,image/jpeg,image/webp" hidden>
+      <div class="export-split" id="exportSplit">
+        <button class="btn small export-btn" id="exportBtn" type="button" title="Export"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V3M6.5 6.5 10 3l3.5 3.5M3.5 13.5V17h13v-3.5"/></svg>Export</button><button class="export-arrow" id="exportArrow" type="button" aria-label="Send to another tool" title="Send to another tool" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 8 4.5 4.5L14.5 8"/></svg></button>
+      </div>
+    </div>
+  </header>
